@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>うつすかたちうつす</title>
-<meta name="theme-color" content="#a8472a">
+<meta name="theme-color" content="#efe8da">
 <meta name="description" content="身の回りの形を写して、色を重ねて楽しむスタンプアプリ">
 <meta property="og:type" content="website">
 <meta property="og:title" content="うつすかたちうつす">
@@ -63,10 +63,10 @@ ol{padding-left:1.3em;line-height:1.8}
 .box label{min-height:32px}
 input[type=checkbox]{width:24px;height:24px;vertical-align:middle}
 
-:root{--bg:#f3e9d6;--fg:#3b2f2a;--card:#fffaf0;--hd:#ead9bd;--bd:#d8c3a0;--ac:#b5532f;--bt:#fffaf0;--btf:#7a3318;--act:#f3d3bd;--pri:#a8472a;--prif:#fffaf0;--inp:#fffdf7;--err:#a3262a;--toast:#3b2f2a;--toastf:#fffaf0;color-scheme:light}
-[data-theme=dark]{--bg:#241d18;--fg:#f2e6d3;--card:#322922;--hd:#2c231d;--bd:#5a4a3c;--ac:#e39a72;--bt:#3a3029;--btf:#ffd9bf;--act:#54402f;--pri:#e39a72;--prif:#2a1608;--inp:#2b231d;--err:#ff9a8f;--toast:#f2e6d3;--toastf:#241d18;color-scheme:dark}
-[data-theme=dark] footer{color:#cbb8a0 !important}
-[data-theme=dark] footer a{color:#e8cfae !important}
+:root{--bg:#efe8da;--fg:#2f2e2b;--card:#f7f2e8;--hd:#efe8da;--bd:#cfc6b4;--ac:#4a4843;--bt:#f7f2e8;--btf:#2f2e2b;--act:#e2d9c6;--pri:#2f2e2b;--prif:#f3ede0;--inp:#f9f5ec;--err:#9a2a22;--toast:#2f2e2b;--toastf:#f3ede0;color-scheme:light}
+[data-theme=dark]{--bg:#1c1b19;--fg:#e6e1d6;--card:#252320;--hd:#1c1b19;--bd:#403d37;--ac:#cfc8b8;--bt:#252320;--btf:#e6e1d6;--act:#35322d;--pri:#e6e1d6;--prif:#1c1b19;--inp:#201f1c;--err:#f0a39a;--toast:#e6e1d6;--toastf:#1c1b19;color-scheme:dark}
+[data-theme=dark] footer{color:#aaa79d !important}
+[data-theme=dark] footer a{color:#cfc8b8 !important}
 header{display:block;padding:6px 10px 4px;position:static}
 .hr{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:nowrap}
 h1{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:min(1.1rem,3.4vw)}
@@ -76,20 +76,31 @@ h1{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 .sec{font-size:1rem;font-weight:800}
 .sec.h2s{font-size:1.25rem;margin:22px 0 10px;padding:8px 12px;border-left:10px solid var(--ac);background:var(--card);border-radius:8px}
 .dv{border:0;border-top:4px dashed var(--bd);margin:28px 0 0}
-body{font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",system-ui,sans-serif;background-image:radial-gradient(rgba(120,90,50,.07) 1px,transparent 1px);background-size:14px 14px}
-button{border-radius:16px;box-shadow:0 3px 0 var(--bd)}
-button:active{box-shadow:none;transform:translateY(2px) scale(.97)}
-header{border-bottom:3px dashed var(--bd)}
-h1{color:var(--btf);letter-spacing:.03em}
-.sub{color:var(--fg)}
-.box{border:2px solid var(--bd);border-radius:20px}
-.sec.h2s{border-left:0;border:3px solid var(--ac);border-radius:18px;box-shadow:0 4px 0 var(--bd);color:var(--btf)}
-.sec.h2s::before{content:'✿ ';color:var(--ac)}
-.sec{color:var(--btf)}
-#fl{border:6px solid var(--card);border-radius:6px}
-#plates button,#works button{background:#f6ecd9}
-.box canvas{background:#efe4cf}
-.hint{font-size:.82rem;line-height:1.6;margin:4px 0;padding:6px 10px;background:var(--act);border-radius:12px}
+body{font-family:"Hiragino Sans","Yu Gothic",system-ui,sans-serif;background-image:none;line-height:1.8;letter-spacing:.02em}
+main{padding:0 16px}
+button{background:transparent;border:1px solid var(--ac);border-radius:6px;box-shadow:none;font-weight:500}
+button:active{background:var(--act);transform:none;box-shadow:none}
+button.pri{background:var(--pri);color:var(--prif);border-color:var(--pri)}
+button[aria-pressed=true]{outline:2px solid var(--ac);outline-offset:2px;font-weight:700}
+header{padding:14px 14px 10px;border-bottom:1px solid var(--bd);background:var(--bg)}
+h1{font-weight:600;letter-spacing:.1em;color:var(--fg)}
+.hb button{border-color:var(--bd)}
+.sub{opacity:.75;font-size:.78rem;letter-spacing:.06em;margin:4px 0 0}
+.row{gap:10px;margin:14px 0}
+.sec{font-size:.95rem;font-weight:700;letter-spacing:.1em;margin:32px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--bd);color:var(--fg)}
+.sec.h2s{font-size:1.3rem;font-weight:700;letter-spacing:.08em;margin:36px 0 14px;padding:0 0 8px;border:0;border-bottom:1px solid var(--ac);border-radius:0;background:none;box-shadow:none;color:var(--fg)}
+.sec.h2s::before{content:none}
+.dv{border:0;border-top:1px solid var(--bd);margin:40px 0 0}
+.box{border:1px solid var(--bd);border-radius:10px;box-shadow:none}
+.box h2{font-weight:600;letter-spacing:.08em}
+#fl{border:1px solid var(--bd);border-radius:2px;box-shadow:0 1px 10px rgba(0,0,0,.14)}
+#plates button,#works button{background:#f3ede0;border:1px solid var(--bd);border-radius:4px}
+.chip{width:44px;height:44px;border-radius:6px;border:1px solid var(--fg)}
+.hint{background:none;border-left:1px solid var(--ac);border-radius:0;padding:2px 10px;font-size:.8rem;line-height:1.8}
+ol{line-height:2}
+input[type=range]{accent-color:var(--ac)}
+#inst{border:1px solid var(--bd);border-radius:10px}
+#toast{border-radius:6px}
 </style>
 </head>
 <body>
@@ -117,7 +128,7 @@ h1{color:var(--btf);letter-spacing:.03em}
 
 <div class="ov" id="ovSet"><div class="box"><h2 data-t="set"></h2>
 <label data-t="modeL"></label><div class="row"><button class="modeb" data-m="standard">標準</button><button class="modeb" data-m="hiragana">ひらがな・やさしい言葉</button></div>
-<label data-t="themeL"></label><div class="row"><button class="themeb" data-th="light">☀ ライト（あかるい・ベージュ）</button><button class="themeb" data-th="dark">☾ ダーク（くらい）</button></div>
+<label data-t="themeL"></label><div class="row"><button class="themeb" data-th="light">ライト（あかるい）</button><button class="themeb" data-th="dark">ダーク（くらい）</button></div>
 <label><span data-t="pass"></span>：<b id="passSt"></b></label>
 <input type="password" id="pIn" inputmode="numeric" maxlength="4" placeholder="0000" autocomplete="off">
 <div class="row"><button id="pSet" data-t="pSet"></button><button id="pClr" data-t="pClr"></button></div>
@@ -161,7 +172,7 @@ s1:['身の回りの物の写真を撮る','まわりの ものの しゃしん�
 start:['はじめる','はじめる'],modeL:['表記','ひょうき'],papL:['画用紙の色','がようしの いろ'],inkL:['② インクをえらぶ','② インクを えらぶ'],plL:['① 版をつくる・えらぶ','① はんを つくる・えらぶ'],
 i_r:['赤','あか'],i_b:['青','あお'],i_y:['黄','き'],i_g:['緑','みどり'],i_w:['白','しろ'],
 add:['＋版をつくる','＋はんを つくる'],del:['選んだ版を消す','えらんだ はんを けす'],stamp:['ここに押す！','ここに おす！'],flip:['裏にする（あと1回）','うらに する（あと1かい）'],flipd:['裏にした','うらに した'],dis:['はじめから','はじめから'],fin:['完成','かんせい'],
-empty:['版がありません。「＋版をつくる」で写真から形を見つけよう','はんが ありません。「＋」で しゃしんから かたちを みつけよう'],pmT:['版をつくる','はんを つくる'],shoot:['📷カメラで撮る','📷カメラで とる'],pick:['🖼写真をえらぶ（アルバム・カメラ）','🖼しゃしんを えらぶ（アルバム・カメラ）'],
+empty:['版がありません。「＋版をつくる」で写真から形を見つけよう','はんが ありません。「＋」で しゃしんから かたちを みつけよう'],pmT:['版をつくる','はんを つくる'],shoot:['カメラで撮る','カメラで とる'],pick:['写真をえらぶ（アルバム・カメラ）','しゃしんを えらぶ（アルバム・カメラ）'],
 thr:['抜け具合','ぬけぐあい'],smo:['なめらかさ','なめらかさ'],inv:['くろ・しろ はんてん','くろ・しろ はんてん'],save:['この版を保存','この はんを ほぞん'],cancel:['やめる','やめる'],
 full:['版は10個までです。不要な版を消してください','はんは 10こまでです。いらない はんを けして ください'],noimg:['先に写真を選んでください','さきに しゃしんを えらんでね'],blank:['形が見つかりません。抜け具合を調整してください','かたちが みつかりません。ぬけぐあいを うごかしてね'],
 cfFlip:['裏返すと表には戻れませんが、裏にしますか？','うらがえすと おもてには もどれません。うらに しますか？'],cfDis:['はじめからやり直します。今の作品は消えます。よろしいですか？','はじめから やりなおします。いまの さくひんは きえます。いいですか？'],yes:['はい','はい'],no:['いいえ','いいえ'],
@@ -313,7 +324,7 @@ on('wDel','click',()=>{if(!wv)return;ask(t('cfDelW'),()=>{works=works.filter(x=>
 on('wSave','click',()=>{try{if(!wv)return;const im=$('wImg'),c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);c.toBlob(b=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=((wv.title||'utsusu-katachi').replace(/[\\\/:*?"<>|]/g,'_'))+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}catch(e){toast(t('saveFail'))}},'image/png')}catch(e){toast(t('saveFail'))}});
 // ---- テーマ ----
 let theme=st.get('utsu_theme')==='dark'?'dark':'light';
-function applyTheme(){try{document.documentElement.setAttribute('data-theme',theme);document.querySelectorAll('.themeb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===theme?'true':'false'));const m=document.querySelector('meta[name=theme-color]');if(m)m.content=theme==='dark'?'#2c231d':'#a8472a'}catch(e){}}
+function applyTheme(){try{document.documentElement.setAttribute('data-theme',theme);document.querySelectorAll('.themeb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===theme?'true':'false'));const m=document.querySelector('meta[name=theme-color]');if(m)m.content=theme==='dark'?'#1c1b19':'#efe8da'}catch(e){}}
 document.querySelectorAll('.themeb').forEach(b=>b.addEventListener('click',()=>{theme=b.dataset.th;st.set('utsu_theme',theme);applyTheme()}));
 // ---- 設定・パスコード・ヘルプ ----
 const hash=s=>{let h=2166136261;('utsu'+s).split('').forEach(c=>{h^=c.charCodeAt(0);h=Math.imul(h,16777619)});return(h>>>0).toString(36)};

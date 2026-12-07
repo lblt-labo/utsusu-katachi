@@ -1,4 +1,4 @@
-const CACHE = 'utsusu-katachi-v1';
+const CACHE = 'utsusu-katachi-v2';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => c.add(f).catch(() => {})))).then(() => self.skipWaiting()));

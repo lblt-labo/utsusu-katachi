@@ -57,24 +57,33 @@ main{max-width:600px;margin:0 auto;padding:0 10px}
 #inst.on{transform:none}
 #inst span{flex:1;font-size:.9rem}
 ol{padding-left:1.3em;line-height:1.8}
+#works{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#works button{padding:2px;aspect-ratio:1;background:#eee}
+#works img{width:100%;height:100%;object-fit:cover}
+.box label{min-height:32px}
+input[type=checkbox]{width:24px;height:24px;vertical-align:middle}
 </style>
 </head>
 <body>
-<header><h1>うつすかたちうつす</h1><div class="row" style="margin:0"><button id="bHelp" data-t="help"></button><button id="bSet" data-t="set"></button></div></header>
+<header><h1>うつすかたちうつす</h1><div class="row" style="margin:0"><button id="bTop" data-t="top" hidden></button><button id="bHelp" data-t="help"></button><button id="bSet" data-t="set"></button></div></header>
 <p class="sub" data-t="sub"></p>
-<main>
+<main id="topView">
+<div class="sec" data-t="newL"></div><div class="row" id="papers"></div>
+<button id="bGo" class="pri" style="width:100%;font-size:1.1rem" data-t="mkgo"></button>
+<div class="sec" data-t="works"></div><div id="works"></div><p id="noWorks" style="font-size:.85rem"></p>
+</main>
+<main id="mkView" hidden>
 <div id="wrap"><div id="fl"><canvas id="paper" width="720" height="720"></canvas><canvas id="ui" width="720" height="720"></canvas></div></div>
-<div class="row"><b id="side"></b><button id="bStamp" class="pri" style="flex:1;font-size:1.1rem" data-t="stamp"></button></div>
+<div class="row"><b id="side"></b><button id="bStamp" class="pri" style="flex:1;font-size:1.1rem" data-t="stamp" hidden></button></div>
 <div class="row"><button id="bFlip" data-t="flip"></button><button id="bDis" data-t="dis"></button><button id="bFin" class="pri" data-t="fin"></button></div>
 <div class="sec" data-t="inkL"></div><div class="row" id="inks"></div>
 <div class="sec"><span data-t="plL"></span> <span id="cnt"></span></div>
 <div id="plates"></div><p id="emptyMsg" style="font-size:.85rem"></p>
 <div class="row"><button id="bAdd" data-t="add"></button><button id="bDel" data-t="del"></button></div>
-<div class="sec" data-t="papL"></div><div class="row" id="papers"></div>
 </main>
 
 <div class="ov" id="ovHelp"><div class="box"><h2 data-t="hT"></h2>
-<ol><li data-t="s1"></li><li data-t="s2"></li><li data-t="s3"></li></ol>
+<ol><li data-t="s1"></li><li data-t="s2"></li><li data-t="s3"></li></ol><p style="font-size:.85rem;line-height:1.6" data-t="tip"></p>
 <div class="row"><button class="modeb" data-m="standard">標準</button><button class="modeb" data-m="hiragana">ひらがな・やさしい言葉</button></div>
 <button class="pri" id="hClose" data-t="start" style="width:100%"></button></div></div>
 
@@ -91,6 +100,10 @@ ol{padding-left:1.3em;line-height:1.8}
 <canvas id="pv" width="256" height="256"></canvas>
 <label><span data-t="thr"></span> <output id="oT"></output></label><input type="range" id="rT" min="3" max="90" value="25">
 <label><span data-t="smo"></span></label><input type="range" id="rS" min="0" max="6" value="1">
+<label><span data-t="noi"></span></label><input type="range" id="rN" min="0" max="10" value="2">
+<label><span data-t="edg"></span></label><input type="range" id="rE" min="-3" max="3" value="0">
+<label><input type="checkbox" id="cCen" checked> <span data-t="cen"></span></label>
+<label><input type="checkbox" id="cHole" checked> <span data-t="hol"></span></label>
 <label><input type="checkbox" id="cInv"> <span data-t="inv"></span></label>
 <div class="row"><button id="pmSave" class="pri" data-t="save"></button><button id="pmCancel" data-t="cancel"></button></div></div></div>
 
@@ -101,8 +114,9 @@ ol{padding-left:1.3em;line-height:1.8}
 <label data-t="rot"></label><div class="row"><button id="rL">⟲ 90°</button><input type="range" id="rR" min="-180" max="180" value="0" style="flex:1"><button id="rRt">⟳ 90°</button></div>
 <label data-t="ttl"></label><input type="text" id="tIn" maxlength="40">
 <label data-t="exp"></label><div class="row"><button id="mOnly" data-t="only" aria-pressed="true"></button><button id="mTitle" data-t="withT" aria-pressed="false"></button></div>
-<div class="row"><button id="bDl" class="pri" data-t="dl"></button><button id="fBack" data-t="back"></button></div></div></div>
+<div class="row"><button id="bKeep" class="pri" data-t="keep"></button><button id="bDl" data-t="dl"></button><button id="fBack" data-t="back"></button></div></div></div>
 
+<div class="ov" id="ovWork"><div class="box"><h2 id="wT"></h2><img id="wImg" alt="" style="width:100%;border:1px solid #ccc"><div class="row"><button id="wSave" class="pri" data-t="wSave"></button><button id="wDel" data-t="wDel"></button><button id="wClose" data-t="close"></button></div></div></div>
 <div class="ov" id="ovLock"><div class="box" style="text-align:center"><h2 data-t="lockT"></h2><input type="password" id="lk" inputmode="numeric" maxlength="4" autocomplete="off" style="text-align:center;font-size:1.6rem"><p id="lkMsg" style="color:#a00;min-height:1.5em"></p></div></div>
 
 <div id="inst"><span id="instMsg"></span><button id="instGo" class="pri" data-t="instBtn"></button><button id="instX" data-t="close"></button></div>
@@ -117,16 +131,16 @@ const D={sub:['形と色を、うつして楽しむアプリ','かたちと い�
 s1:['身の回りの物の写真を撮る','まわりの ものの しゃしんを とる'],s2:['輪郭を抜いて版（はん）にする','ふちを ぬいて はんに する'],s3:['画用紙に色を重ねてスタンプにする','がようしに いろを かさねて スタンプに する'],
 start:['はじめる','はじめる'],modeL:['表記','ひょうき'],papL:['画用紙の色','がようしの いろ'],inkL:['インク','インク'],plL:['版','はん'],
 i_r:['赤','あか'],i_b:['青','あお'],i_y:['黄','き'],i_g:['緑','みどり'],i_w:['白','しろ'],
-add:['＋版をつくる','＋はんを つくる'],del:['選んだ版を消す','えらんだ はんを けす'],stamp:['ぺったん','ぺったん'],flip:['裏にする','うらに する'],flipd:['裏にした','うらに した'],dis:['作品を破棄','さくひんを すてる'],fin:['完成','できた'],
+add:['＋版をつくる','＋はんを つくる'],del:['選んだ版を消す','えらんだ はんを けす'],stamp:['ぺったん','ぺったん'],flip:['裏にする','うらに する'],flipd:['裏にした','うらに した'],dis:['はじめから','はじめから'],fin:['完成','できた'],
 empty:['版がありません。「＋版をつくる」で写真から形を見つけよう','はんが ありません。「＋」で しゃしんから かたちを みつけよう'],pmT:['版をつくる','はんを つくる'],shoot:['📷撮影する','📷しゃしんを とる'],pick:['🖼画像を選ぶ','🖼がぞうを えらぶ'],
-thr:['抜け具合','ぬけぐあい'],smo:['なめらかさ','なめらかさ'],inv:['白黒を反転','しろくろ はんてん'],save:['この版を保存','この はんを ほぞん'],cancel:['やめる','やめる'],
+thr:['抜け具合','ぬけぐあい'],smo:['なめらかさ','なめらかさ'],inv:['くろ・しろ はんてん','くろ・しろ はんてん'],save:['この版を保存','この はんを ほぞん'],cancel:['やめる','やめる'],
 full:['版は10個までです。不要な版を消してください','はんは 10こまでです。いらない はんを けして ください'],noimg:['先に写真を選んでください','さきに しゃしんを えらんでね'],blank:['形が見つかりません。抜け具合を調整してください','かたちが みつかりません。ぬけぐあいを うごかしてね'],
-cfFlip:['裏返すと表には戻れませんが、裏にしますか？','うらがえすと おもてには もどれません。うらに しますか？'],cfDis:['作品を丸ごと破棄します。元に戻せません。よろしいですか？','さくひんを ぜんぶ すてます。もとに もどせません。いいですか？'],yes:['はい','はい'],no:['いいえ','いいえ'],
+cfFlip:['裏返すと表には戻れませんが、裏にしますか？','うらがえすと おもてには もどれません。うらに しますか？'],cfDis:['はじめからやり直します。今の作品は消えます。よろしいですか？','はじめから やりなおします。いまの さくひんは きえます。いいですか？'],yes:['はい','はい'],no:['いいえ','いいえ'],
 pass:['パスコード（4桁）','パスコード（4けた）'],pSet:['設定・変更','せってい・へんこう'],pClr:['解除','かいじょ'],on:['オン','オン'],off:['オフ','オフ'],pbad:['4桁の数字を入れてください','4けたの すうじを いれてね'],pok:['設定しました','せっていしました'],pcl:['解除しました','かいじょしました'],
 lockT:['パスコードを入力','パスコードを いれて ください'],wrong:['違います','ちがいます'],fT:['完成','できあがり'],ttl:['タイトル','タイトル'],exp:['書き出し形式','かきだし'],only:['作品画像のみ（正方形）','さくひんの がぞうだけ（しかく）'],withT:['タイトル入り','タイトルいり'],
 rot:['作品を回転','さくひんを まわす'],dl:['PNGで保存','PNGで ほぞん'],back:['もどる','もどる'],close:['閉じる','とじる'],instBtn:['追加','ついか'],
 inst:['ホーム画面に追加してアプリとして使う','ホームがめんに ついかして アプリとして つかう'],instHint:['共有メニューから「ホーム画面に追加」を選んでください','きょうゆうメニューから「ホームがめんに ついか」を えらんでね'],
-done:['ぺったん！','ぺったん！'],noPlate:['先に版を選んでください','さきに はんを えらんでね'],side0:['おもて','おもて'],side1:['うら','うら'],untitled:['無題','むだい']};
+done:['ぺったん！','ぺったん！'],noPlate:['先に版を選んでください','さきに はんを えらんでね'],side0:['おもて','おもて'],side1:['うら','うら'],untitled:['無題','むだい'],top:['← トップへ','← トップへ'],works:['つくったもの','つくったもの'],newL:['新しく作る：画用紙の色をえらぶ','あたらしく つくる：がようしの いろを えらぶ'],mkgo:['この色で作る','この いろで つくる'],keep:['残す','のこす'],kept:['つくったものに残しました','つくったものに のこしました'],saveFail:['保存できませんでした（容量不足の可能性）','ほぞん できませんでした（いっぱいかも）'],noWorks:['まだ作品がありません','まだ さくひんが ありません'],wSave:['再保存','もういちど ほぞん'],wDel:['削除','けす'],cfTop:['トップに戻ります。残していない作品は消えます。よろしいですか？','トップに もどります。のこして いない さくひんは きえます。いいですか？'],cfDelW:['この作品を削除します。よろしいですか？','この さくひんを けします。いいですか？'],noi:['ノイズ消し','ごみけし'],edg:['ふちの太さ','ふちの ふとさ'],cen:['中央の形だけ残す','まんなかの かたちだけ'],hol:['穴をうめる','あなを うめる'],tip:['※白い紙や机の上だけでなく、葉っぱなど身近な物もOK。無地の背景で、物を真ん中に大きく撮ると抜きやすくなります。うまく抜けないときは「抜け具合」を動かし、「くろ・しろ はんてん」「ノイズ消し」「穴をうめる」も試してみてください。','※しろい かみや つくえの うえだけでなく、はっぱなど みぢかな ものも だいじょうぶ。むじの うしろで、ものを まんなかに おおきく とると ぬきやすいよ。うまく ぬけないときは「ぬけぐあい」を うごかして、「くろ・しろ はんてん」「ごみけし」「あなを うめる」も ためして みてね。']};
 let mode=st.get('utsu_mode')==='hiragana'?'hiragana':'standard';
 const t=k=>D[k]?D[k][mode==='hiragana'?1:0]:k;
 const N=720,FONT='"Hiragino Sans","Yu Gothic",sans-serif';
@@ -172,8 +186,8 @@ function applyT(){document.querySelectorAll('[data-t]').forEach(e=>{e.textConten
 function updInks(){const h=$('inks');h.innerHTML='';INKS.forEach(k=>{const b=document.createElement('button');b.className='ink';b.setAttribute('aria-pressed',k===ink?'true':'false');b.innerHTML='<i style="background:'+INKC[k]+'"></i>'+(k===ink?'✓ ':'')+t('i_'+k);b.onclick=()=>{ink=k;if(temp)temp.ink=k;updInks();render()};h.appendChild(b)})}
 function updPapers(){const h=$('papers');h.innerHTML='';PAPERS.forEach((c,i)=>{const b=document.createElement('button');b.className='chip';b.style.background=c;b.style.color=i===6?'#fff':'#222';b.textContent=i===paperIdx?'✓':'';b.setAttribute('aria-label',t('papL')+(i+1));b.setAttribute('aria-pressed',i===paperIdx?'true':'false');b.onclick=()=>{paperIdx=i;sides[0].cache=sides[1].cache=null;updPapers();render()};h.appendChild(b)})}
 function updPlates(){const h=$('plates');h.innerHTML='';plates.forEach(p=>{const b=document.createElement('button');const sel=temp&&temp.plate===p;b.setAttribute('aria-pressed',sel?'true':'false');b.innerHTML='<img src="'+p.url+'" alt="">'+(sel?'<b style="position:absolute;right:2px;top:0">✓</b>':'');b.onclick=()=>selPlate(p);h.appendChild(b)});$('cnt').textContent=plates.length+'/10';$('emptyMsg').textContent=plates.length?'':t('empty')}
-function updBtns(){const f=$('bFlip');f.disabled=flipped;f.textContent=flipped?t('flipd'):t('flip');$('side').textContent='■ '+t('side'+cur);$('bDel').disabled=!temp}
-function refresh(){applyT();updInks();updPapers();updPlates();updBtns();passSt();render()}
+function updBtns(){const f=$('bFlip');f.disabled=flipped;f.textContent=flipped?t('flipd'):t('flip');$('side').textContent='■ '+t('side'+cur);$('bDel').disabled=!temp;$('bStamp').hidden=!temp}
+function refresh(){applyT();updInks();updPapers();updPlates();updBtns();updWorks();passSt();render()}
 function setMode(m){mode=m;st.set('utsu_mode',m);refresh()}
 document.querySelectorAll('.modeb').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
 function selPlate(p){if(temp&&temp.plate===p){temp=null}else if(temp)temp.plate=p;else temp={plate:p,ink:ink,x:N/2,y:N/2,size:N*.4,a:0};updPlates();updBtns();render()}
@@ -197,12 +211,22 @@ const dist=new Float32Array(w*h);for(let i=0;i<w*h;i++)dist[i]=Math.hypot(d[i*4]
 const hs=new Array(64).fill(0);dist.forEach(v=>hs[Math.min(63,v*64|0)]++);let tot=dist.length,sum=0;hs.forEach((c,i)=>sum+=i*c);let wB=0,sB=0,best=0,th=8;
 for(let i=0;i<64;i++){wB+=hs[i];if(!wB)continue;const wF=tot-wB;if(!wF)break;sB+=i*hs[i];const mB=sB/wB,mF=(sum-sB)/wF,v=wB*wF*(mB-mF)*(mB-mF);if(v>best){best=v;th=i}}
 $('rT').value=Math.max(5,Math.min(90,Math.round((th+1)/64*100)));pm={w:w,h:h,dist:dist,mask:null};updMask()}catch(e){toast(t('noimg'))}};img.onerror=()=>toast(t('noimg'));img.src=u}catch(e){toast(t('noimg'))}}
-function updMask(){if(!pm)return;const w=pm.w,h=pm.h,th=$('rT').value/100,inv=$('cInv').checked,r=+$('rS').value;$('oT').textContent=$('rT').value;
+function clean(a,w,h,cen,minA,fill){const n=w*h,lab=new Int32Array(n),info=[null],sk2=[];let c=0;
+for(let s=0;s<n;s++){if(!a[s]||lab[s])continue;c++;let ar=0,sx=0,sy=0;lab[s]=c;sk2.push(s);while(sk2.length){const p=sk2.pop(),x=p%w,y=(p/w)|0;ar++;sx+=x;sy+=y;
+if(x>0&&a[p-1]&&!lab[p-1]){lab[p-1]=c;sk2.push(p-1)}if(x<w-1&&a[p+1]&&!lab[p+1]){lab[p+1]=c;sk2.push(p+1)}if(y>0&&a[p-w]&&!lab[p-w]){lab[p-w]=c;sk2.push(p-w)}if(y<h-1&&a[p+w]&&!lab[p+w]){lab[p+w]=c;sk2.push(p+w)}}
+info.push({ar:ar,cx:sx/ar,cy:sy/ar})}
+let best=0,bs=-1;if(cen){const dg=Math.hypot(w/2,h/2);for(let i=1;i<=c;i++){const q=info[i],sc=q.ar*Math.max(.05,1-1.2*Math.hypot(q.cx-w/2,q.cy-h/2)/dg);if(sc>bs){bs=sc;best=i}}}
+const o=new Float32Array(n);for(let i=0;i<n;i++){const l=lab[i];if(l&&(cen?l===best:info[l].ar>=minA))o[i]=1}
+if(fill){const out=new Uint8Array(n),sk=[];const push=p=>{if(!o[p]&&!out[p]){out[p]=1;sk.push(p)}};for(let x=0;x<w;x++){push(x);push((h-1)*w+x)}for(let y=0;y<h;y++){push(y*w);push(y*w+w-1)}
+while(sk.length){const p=sk.pop(),x=p%w,y=(p/w)|0;if(x>0)push(p-1);if(x<w-1)push(p+1);if(y>0)push(p-w);if(y<h-1)push(p+w)}
+for(let i=0;i<n;i++)if(!o[i]&&!out[i])o[i]=1}return o}
+function updMask(){if(!pm)return;const w=pm.w,h=pm.h,th=$('rT').value/100,inv=$('cInv').checked,e=+$('rE').value,r=Math.max(+$('rS').value,e?1:0);$('oT').textContent=$('rT').value;
 let a=new Float32Array(w*h);for(let i=0;i<a.length;i++)a[i]=((pm.dist[i]>th)!==inv)?1:0;
-if(r>0){a=box(a,w,h,r);for(let i=0;i<a.length;i++)a[i]=Math.max(0,Math.min(1,(a[i]-.5)*5+.5))}
+a=clean(a,w,h,$('cCen').checked,+$('rN').value*0.003*w*h,$('cHole').checked);
+if(r>0){a=box(a,w,h,r);const lv=.5-e*.12;for(let i=0;i<a.length;i++)a[i]=Math.max(0,Math.min(1,(a[i]-lv)*5+.5))}
 const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),im=x.createImageData(w,h);for(let i=0;i<a.length;i++)im.data[i*4+3]=a[i]*255;x.putImageData(im,0,0);pm.mask=c;pm.alpha=a;
 const pv=$('pv');pv.width=w;pv.height=h;const p=pv.getContext('2d');p.fillStyle='#e9e4d8';p.fillRect(0,0,w,h);p.drawImage(c,0,0)}
-['rT','rS','cInv'].forEach(id=>on(id,'input',updMask));
+['rT','rS','rN','rE','cCen','cHole','cInv'].forEach(id=>on(id,'input',updMask));
 on('bAdd','click',()=>{if(plates.length>=10){toast(t('full'));return}show('ovPlate')});
 on('bShoot','click',()=>$('fShoot').click());on('bPick','click',()=>$('fPick').click());
 on('fShoot','change',e=>{loadFile(e.target.files[0]);e.target.value=''});on('fPick','change',e=>{loadFile(e.target.files[0]);e.target.value=''});
@@ -221,6 +245,17 @@ on('rR','input',e=>{fin.rot=+e.target.value;drawFin()});on('rL','click',()=>setR
 function setExp(tt){fin.title=tt;$('mOnly').setAttribute('aria-pressed',tt?'false':'true');$('mTitle').setAttribute('aria-pressed',tt?'true':'false');drawFin()}
 on('mOnly','click',()=>setExp(false));on('mTitle','click',()=>setExp(true));on('fBack','click',()=>hide('ovFin'));
 on('bDl','click',()=>{drawFin();const nm=(($('tIn').value.trim()||'utsusu-katachi').replace(/[\\\/:*?"<>|]/g,'_'))+'.png';try{$('fc').toBlob(b=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}catch(e){window.open($('fc').toDataURL('image/png'))}},'image/png')}catch(e){try{window.open($('fc').toDataURL('image/png'))}catch(_){}}});
+// ---- トップ・つくったもの ----
+let works=[],wv=null;try{const a=JSON.parse(st.get('utsu_works')||'[]');if(Array.isArray(a))works=a.filter(o=>o&&o.img)}catch(e){}
+function saveWorks(){try{localStorage.setItem('utsu_works',JSON.stringify(works));return true}catch(e){mem.utsu_works=JSON.stringify(works);return false}}
+function updWorks(){const h=$('works');if(!h)return;h.innerHTML='';works.forEach(w=>{const b=document.createElement('button');b.innerHTML='<img alt="">';b.firstChild.src=w.img;b.setAttribute('aria-label',w.title||t('untitled'));b.onclick=()=>{wv=w;$('wImg').src=w.img;$('wT').textContent=w.title||t('untitled');show('ovWork')};h.appendChild(b)});$('noWorks').textContent=works.length?'':t('noWorks')}
+function go(v){$('topView').hidden=v!=='top';$('mkView').hidden=v!=='mk';$('bTop').hidden=v!=='mk';if(v==='mk')render();else window.scrollTo(0,0)}
+on('bGo','click',()=>{sides[0]={stamps:[],cache:null};sides[1]={stamps:[],cache:null};cur=0;flipped=false;temp=null;$('fl').style.transform='none';updPlates();updBtns();go('mk')});
+on('bTop','click',()=>{if(sides[0].stamps.length||sides[1].stamps.length)ask(t('cfTop'),()=>go('top'));else go('top')});
+on('bKeep','click',()=>{try{drawFin();const src=$('fc'),sc=Math.min(1,480/src.width),c=document.createElement('canvas');c.width=Math.round(src.width*sc);c.height=Math.round(src.height*sc);c.getContext('2d').drawImage(src,0,0,c.width,c.height);works.unshift({id:Date.now().toString(36),title:$('tIn').value.trim(),img:c.toDataURL('image/jpeg',.82)});if(works.length>30)works.pop();const ok=saveWorks();updWorks();toast(ok?t('kept'):t('saveFail'))}catch(e){toast(t('saveFail'))}});
+on('wClose','click',()=>hide('ovWork'));
+on('wDel','click',()=>{if(!wv)return;ask(t('cfDelW'),()=>{works=works.filter(x=>x!==wv);saveWorks();updWorks();hide('ovWork')})});
+on('wSave','click',()=>{try{if(!wv)return;const im=$('wImg'),c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);c.toBlob(b=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=((wv.title||'utsusu-katachi').replace(/[\\\/:*?"<>|]/g,'_'))+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}catch(e){toast(t('saveFail'))}},'image/png')}catch(e){toast(t('saveFail'))}});
 // ---- 設定・パスコード・ヘルプ ----
 const hash=s=>{let h=2166136261;('utsu'+s).split('').forEach(c=>{h^=c.charCodeAt(0);h=Math.imul(h,16777619)});return(h>>>0).toString(36)};
 function passSt(){const e=$('passSt');if(e)e.textContent=st.get('utsu_pass')?'■ '+t('on'):'□ '+t('off')}
@@ -239,7 +274,7 @@ on('instX','click',()=>{hide('inst');st.set('utsu_inst_x','1')});
 setTimeout(showInst,2500);
 try{if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{})}catch(e){}
 // ---- 起動 ----
-refresh();
+go('top');refresh();
 if(st.get('utsu_pass'))show('ovLock');
 if(st.get('utsu_seen')!=='1')show('ovHelp');
 }

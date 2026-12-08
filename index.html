@@ -83,12 +83,12 @@ button:active{background:var(--act);transform:none;box-shadow:none}
 button.pri{background:var(--pri);color:var(--prif);border-color:var(--pri)}
 button[aria-pressed=true]{outline:2px solid var(--ac);outline-offset:2px;font-weight:700}
 header{padding:14px 14px 10px;border-bottom:1px solid var(--bd);background:var(--bg)}
-h1{font-weight:600;letter-spacing:.1em;color:var(--fg)}
+h1{font-weight:500;letter-spacing:.08em;color:var(--fg);font-size:min(1.15rem,3.6vw)}
 .hb button{border-color:var(--bd)}
 .sub{opacity:.75;font-size:.78rem;letter-spacing:.06em;margin:4px 0 0}
 .row{gap:10px;margin:14px 0}
 .sec{font-size:.95rem;font-weight:700;letter-spacing:.1em;margin:32px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--bd);color:var(--fg)}
-.sec.h2s{font-size:1.3rem;font-weight:700;letter-spacing:.08em;margin:36px 0 14px;padding:0 0 8px;border:0;border-bottom:1px solid var(--ac);border-radius:0;background:none;box-shadow:none;color:var(--fg)}
+.sec.h2s{font-size:1.15rem;font-weight:700;letter-spacing:.08em;margin:36px 0 14px;padding:0 0 8px;border:0;border-bottom:1px solid var(--ac);border-radius:0;background:none;box-shadow:none;color:var(--fg)}
 .sec.h2s::before{content:none}
 .dv{border:0;border-top:1px solid var(--bd);margin:40px 0 0}
 .box{border:1px solid var(--bd);border-radius:10px;box-shadow:none}
@@ -135,8 +135,8 @@ input[type=range]{accent-color:var(--ac)}
 <button id="sClose" class="pri" style="width:100%" data-t="close"></button></div></div>
 
 <div class="ov" id="ovPlate"><div class="box"><h2 data-t="pmT"></h2>
-<div class="row"><button id="bPick" class="pri" data-t="pick"></button><button id="bShoot" data-t="shoot"></button></div>
-<input type="file" id="fShoot" accept="image/*" capture="environment" hidden><input type="file" id="fPick" accept="image/*" hidden><p class="hint" data-t="pHint"></p>
+<div class="row"><button id="bPick" class="pri" data-t="pick"></button></div>
+<input type="file" id="fPick" accept="image/*" hidden><p class="hint" data-t="pHint"></p>
 <canvas id="pv" width="256" height="256"></canvas>
 <label><span data-t="thr"></span> <output id="oT"></output></label><input type="range" id="rT" min="3" max="90" value="25">
 <label><span data-t="smo"></span></label><input type="range" id="rS" min="0" max="6" value="1">
@@ -264,7 +264,7 @@ for(let x=0;x<w;x++){push(x);push((h-1)*w+x)}for(let y=0;y<h;y++){push(y*w);push
 while(sp){const p=sk[--sp],x=p%w,y=(p/w)|0;if(x>0)push(p-1);if(x<w-1)push(p+1);if(y>0)push(p-w);if(y<h-1)push(p+w)}
 for(let i=0;i<n;i++)if(!o[i]&&!q[i])o[i]=1}
 for(let i=0;i<n;i++)a[i]=o[i]}
-function drawToSrc(src,iw,ih){const s1=Math.min(1,512/Math.max(iw,ih)),w1=Math.max(8,Math.round(iw*s1)),h1=Math.max(8,Math.round(ih*s1));srcC.width=w1;srcC.height=h1;srcC.getContext('2d').drawImage(src,0,0,w1,h1)}
+function drawToSrc(src,iw,ih){const s1=Math.min(1,400/Math.max(iw,ih)),w1=Math.max(8,Math.round(iw*s1)),h1=Math.max(8,Math.round(ih*s1));srcC.width=w1;srcC.height=h1;srcC.getContext('2d').drawImage(src,0,0,w1,h1)}
 function analyzeSrc(){try{const w1=srcC.width,h1=srcC.height,s2=Math.min(1,MX/Math.max(w1,h1)),w=Math.max(8,Math.round(w1*s2)),h=Math.max(8,Math.round(h1*s2));
 smC.width=w;smC.height=h;const x=smC.getContext('2d');x.drawImage(srcC,0,0,w,h);srcC.width=1;srcC.height=1;
 const d=x.getImageData(0,0,w,h).data;
@@ -282,7 +282,7 @@ try{img=new Image();u=URL.createObjectURL(f);
 img.onload=()=>{try{drawToSrc(img,img.naturalWidth||img.width,img.naturalHeight||img.height);done();analyzeSrc()}catch(e){done();toast(t('imgErr'))}};
 img.onerror=()=>{done();toast(t('imgErr'))};img.src=u}catch(e){done();toast(t('imgErr'))}}
 function loadFile(f){if(!f)return;toast(t('loading'));
-try{if(typeof createImageBitmap==='function'){createImageBitmap(f,{resizeWidth:512,resizeQuality:'medium'}).then(bm=>{try{drawToSrc(bm,bm.width,bm.height);try{bm.close()}catch(_){}analyzeSrc()}catch(e){toast(t('imgErr'))}}).catch(()=>loadFallback(f));return}}catch(e){}
+try{if(typeof createImageBitmap==='function'){createImageBitmap(f,{resizeWidth:400,resizeQuality:'low'}).then(bm=>{try{drawToSrc(bm,bm.width,bm.height);try{bm.close()}catch(_){}analyzeSrc()}catch(e){toast(t('imgErr'))}}).catch(()=>loadFallback(f));return}}catch(e){}
 loadFallback(f)}
 function updMask(){if(!pm||!mim)return;try{const w=pm.w,h=pm.h,n=w*h,th=$('rT').value/100,inv=$('cInv').checked,e=+$('rE').value,r=Math.max(+$('rS').value,e?1:0),a=B.a,d=B.d;$('oT').textContent=$('rT').value;
 for(let i=0;i<n;i++)a[i]=((d[i]>th)!==inv)?1:0;
@@ -294,8 +294,8 @@ mc.getContext('2d').putImageData(mim,0,0);
 const pv=$('pv');if(pv.width!==w)pv.width=w;if(pv.height!==h)pv.height=h;const p=pv.getContext('2d');p.fillStyle='#e9e4d8';p.fillRect(0,0,w,h);p.drawImage(mc,0,0)}catch(e){toast(t('imgErr'))}}
 ['rT','rS','rN','rE','cCen','cHole','cInv'].forEach(id=>on(id,'input',updMask));
 on('bAdd','click',()=>{if(plates.length>=10){toast(t('full'));return}show('ovPlate')});
-on('bShoot','click',()=>$('fShoot').click());on('bPick','click',()=>$('fPick').click());
-on('fShoot','change',e=>{loadFile(e.target.files[0]);e.target.value=''});on('fPick','change',e=>{loadFile(e.target.files[0]);e.target.value=''});
+on('bPick','click',()=>$('fPick').click());
+on('fPick','change',e=>{loadFile(e.target.files[0]);e.target.value=''});
 on('pmCancel','click',()=>hide('ovPlate'));
 on('pmSave','click',()=>{try{if(!pm||!pm.mask){toast(t('noimg'));return}if(plates.length>=10){toast(t('full'));return}const w=pm.w,h=pm.h,a=pm.alpha;let x0=w,y0=h,x1=-1,y1=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(a[y*w+x]>.05){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
 if(x1<0){toast(t('blank'));return}const cw=x1-x0+1,ch=y1-y0+1,c=document.createElement('canvas');c.width=cw;c.height=ch;c.getContext('2d').drawImage(pm.mask,x0,y0,cw,ch,0,0,cw,ch);

@@ -102,6 +102,7 @@ input[type=range]{accent-color:var(--ac)}
 #inst{border:1px solid var(--bd);border-radius:10px}
 #toast{border-radius:6px}
 .sec::before,.sec.h2s::before{content:'';display:inline-block;width:3px;height:1em;background:var(--ac);margin-right:10px;vertical-align:-.15em}
+#pv{touch-action:none;cursor:crosshair}
 </style>
 </head>
 <body>
@@ -139,10 +140,15 @@ input[type=range]{accent-color:var(--ac)}
 <div class="row"><button id="bPick" class="pri" data-t="pick"></button></div>
 <input type="file" id="fPick" accept="image/*" hidden><p class="hint" data-t="pHint"></p>
 <canvas id="pv" width="256" height="256"></canvas>
-<label><span data-t="thr"></span> <output id="oT"></output></label><input type="range" id="rT" min="3" max="90" value="25"><p class="hint" data-t="thrHint"></p><button id="pmReset" data-t="reset"></button>
-<label><span data-t="smo"></span></label><input type="range" id="rS" min="0" max="5" value="2">
+<div id="stCrop" hidden><p class="hint" data-t="cropHint"></p><button id="pmCrop" class="pri" data-t="cropGo"></button></div>
+<div id="stProc" hidden>
+<div class="row"><button id="mSil" data-t="mSil" aria-pressed="true"></button><button id="mEdge" data-t="mEdge" aria-pressed="false"></button></div>
+<label><span data-t="thr2"></span></label><input type="range" id="rT" min="0" max="100" value="50">
+<div id="kWrap" hidden><label><span data-t="thick"></span></label><input type="range" id="rK" min="0" max="4" value="1"></div>
 <label><input type="checkbox" id="cInv"> <span data-t="inv"></span></label>
-<div class="row"><button id="pmSave" class="pri" data-t="save"></button><button id="pmCancel" data-t="cancel"></button></div></div></div>
+<p class="hint" data-t="sdHint"></p>
+<div class="row"><button id="pmReset" data-t="reset"></button><button id="pmRecrop" data-t="recrop"></button></div></div>
+<div class="row"><button id="pmSave" class="pri" data-t="save" hidden></button><button id="pmCancel" data-t="cancel"></button></div></div></div>
 
 <div class="ov" id="ovAsk" style="z-index:150"><div class="box"><p id="askMsg" style="font-size:1.05rem"></p><div class="row"><button id="askYes" class="pri" data-t="yes"></button><button id="askNo" data-t="no"></button></div></div></div>
 
@@ -165,7 +171,7 @@ function init(){
 const $=id=>document.getElementById(id),on=(id,ev,fn)=>{const e=$(id);if(e)e.addEventListener(ev,fn)};
 const mem={},st={get(k){try{const v=localStorage.getItem(k);if(v!==null)return v}catch(e){}return k in mem?mem[k]:null},set(k,v){mem[k]=v;try{localStorage.setItem(k,v)}catch(e){}},del(k){delete mem[k];try{localStorage.removeItem(k)}catch(e){}}};
 const D={sub:['形と色を、うつして楽しむアプリ','かたちと いろを、うつして たのしむ アプリ'],help:['？使い方','？つかいかた'],set:['⚙設定','⚙せってい'],hT:['はじめに','はじめに'],
-s1:['身の回りの物の写真を撮る','まわりの ものの しゃしんを とる'],s2:['輪郭を抜いて版（はん）にする','ふちを ぬいて はんに する'],s3:['画用紙に色を重ねてスタンプにする','がようしに いろを かさねて スタンプに する'],
+s1:['外や室内のきれいな影の写真を撮る','そとや しつないの きれいな かげの しゃしんを とる'],s2:['切り取って版（はん）にする','きりとって はんに する'],s3:['画用紙に色を重ねてスタンプにする','がようしに いろを かさねて スタンプに する'],
 start:['はじめる','はじめる'],modeL:['表記','ひょうき'],papL:['画用紙の色','がようしの いろ'],inkL:['② インクをえらぶ','② インクを えらぶ'],plL:['① 版をつくる・えらぶ','① はんを つくる・えらぶ'],
 i_r:['赤','あか'],i_b:['青','あお'],i_y:['黄','き'],i_g:['緑','みどり'],i_w:['白','しろ'],
 add:['＋版をつくる','＋はんを つくる'],del:['選んだ版を消す','えらんだ はんを けす'],stamp:['ここに押す！','ここに おす！'],flip:['裏にする（あと1回）','うらに する（あと1かい）'],flipd:['裏にした','うらに した'],dis:['はじめから','はじめから'],fin:['完成','かんせい'],
@@ -177,7 +183,7 @@ pass:['パスコード（4桁）','パスコード（4けた）'],pSet:['設定�
 lockT:['パスコードを入力','パスコードを いれて ください'],wrong:['違います','ちがいます'],fT:['完成','できあがり'],ttl:['タイトル','タイトル'],exp:['書き出し形式','かきだし'],only:['作品画像のみ（正方形）','さくひんの がぞうだけ（しかく）'],withT:['タイトル入り','タイトルいり'],
 rot:['作品を回転','さくひんを まわす'],dl:['PNGで保存','PNGで ほぞん'],back:['もどる','もどる'],close:['閉じる','とじる'],instBtn:['追加','ついか'],
 inst:['ホーム画面に追加してアプリとして使う','ホームがめんに ついかして アプリとして つかう'],instHint:['共有メニューから「ホーム画面に追加」を選んでください','きょうゆうメニューから「ホームがめんに ついか」を えらんでね'],
-done:['ぺったん！','ぺったん！'],noPlate:['先に版を選んでください','さきに はんを えらんでね'],side0:['おもて','おもて'],side1:['うら','うら'],untitled:['無題','むだい'],imgErr:['読み込めませんでした。大きな写真は、前もって撮っておいた写真から選ぶとうまくいきやすいです','よみこめませんでした。おおきい しゃしんは まえもって とっておいた しゃしんから えらぶと うまくいきやすいよ'],pHint:['大きな写真で止まるときは、先に撮っておいた写真を「アルバム」から選ぶと安定します。','おおきい しゃしんは まえもって とっておいた しゃしんから えらぶと うまくいきやすいよ。'],loading:['読み込み中…','よみこみちゅう…'],themeL:['画面の明るさ','がめんの あかるさ'],actL:['③ 仕上げ','③ しあげ'],reset:['最初の設定にもどす','さいしょの せっていに もどす'],thrHint:['影が残るときは「抜け具合」を少しずつ動かします（形が崩れないよう、動かせる範囲は自動で絞っています）','かげが のこるときは「ぬけぐあい」を すこしずつ うごかしてね（かたちが くずれないよう、うごかせる はんいは しぼってあるよ）'],top:['← トップへ','← トップへ'],works:['つくったもの','つくったもの'],newL:['新しく作る：画用紙の色をえらぶ','あたらしく つくる：がようしの いろを えらぶ'],mkgo:['この色で作る','この いろで つくる'],keep:['残す','のこす'],kept:['つくったものに残しました','つくったものに のこしました'],saveFail:['保存できませんでした（容量不足の可能性）','ほぞん できませんでした（いっぱいかも）'],noWorks:['まだ作品がありません','まだ さくひんが ありません'],wSave:['再保存','もういちど ほぞん'],wDel:['削除','けす'],cfTop:['トップに戻ります。残していない作品は消えます。よろしいですか？','トップに もどります。のこして いない さくひんは きえます。いいですか？'],cfDelW:['この作品を削除します。よろしいですか？','この さくひんを けします。いいですか？'],noi:['ノイズ消し','ごみけし'],edg:['ふちの太さ','ふちの ふとさ'],cen:['中央の形だけ残す','まんなかの かたちだけ'],hol:['穴をうめる','あなを うめる'],tip:['※白い紙や机の上だけでなく、葉っぱなど身近な物もOK。無地の背景で、物を真ん中に大きく撮ると抜きやすくなります。うまく抜けないときは「ぬきぐあい」を少し動かし、「くろ・しろ はんてん」も試してみてください。','※しろい かみや つくえの うえだけでなく、はっぱなど みぢかな ものも だいじょうぶ。むじの うしろで、ものを まんなかに おおきく とると ぬきやすいよ。うまく ぬけないときは「ぬきぐあい」を すこし うごかして、「くろ・しろ はんてん」も ためして みてね。']};
+done:['ぺったん！','ぺったん！'],noPlate:['先に版を選んでください','さきに はんを えらんでね'],side0:['おもて','おもて'],side1:['うら','うら'],untitled:['無題','むだい'],imgErr:['読み込めませんでした。大きな写真は、前もって撮っておいた写真から選ぶとうまくいきやすいです','よみこめませんでした。おおきい しゃしんは まえもって とっておいた しゃしんから えらぶと うまくいきやすいよ'],pHint:['大きな写真で止まるときは、先に撮っておいた写真を「アルバム」から選ぶと安定します。','おおきい しゃしんは まえもって とっておいた しゃしんから えらぶと うまくいきやすいよ。'],loading:['読み込み中…','よみこみちゅう…'],themeL:['画面の明るさ','がめんの あかるさ'],actL:['③ 仕上げ','③ しあげ'],reset:['最初の設定にもどす','さいしょの せっていに もどす'],boxHint:['プレビューをなぞると、使いたい部分を四角で切り取れます（ちょんと触れると解除）','プレビューを なぞると、つかいたい ところを しかくで きりとれるよ（ちょんと さわると かいじょ）'],sdHint:['切り取った範囲の中で、周りより暗い所を影として拾います。黒い部分がスタンプになります。','きりとった なかで、まわりより くらい ところを かげと して ひろうよ。くろい ところが スタンプに なるよ。'],cropHint:['写真の上で、四隅の丸いハンドルをドラッグして範囲を決めます。枠の中をドラッグすると動かせます。使いたい影の部分だけを囲んでください。','しゃしんの うえで、よすみの まるを ドラッグして はんいを きめてね。わくの なかを ドラッグすると うごくよ。つかいたい かげの ところだけ かこんでね。'],cropGo:['この範囲で切り取る','この はんいで きりとる'],mSil:['シルエット（影の形）','シルエット（かげの かたち）'],mEdge:['輪郭線（フチだけ）','りんかくせん（ふちだけ）'],thr2:['しきい値（影の濃さ）','しきい値（かげの こさ）'],thick:['線の太さ','せんの ふとさ'],recrop:['切り取りをやり直す','きりとりを やりなおす'],brt:['明るさ','あかるさ'],con:['コントラスト（くっきり）','コントラスト（くっきり）'],thrHint:['影が残るときは「抜け具合」を少しずつ動かします（形が崩れないよう、動かせる範囲は自動で絞っています）','かげが のこるときは「ぬけぐあい」を すこしずつ うごかしてね（かたちが くずれないよう、うごかせる はんいは しぼってあるよ）'],top:['← トップへ','← トップへ'],works:['つくったもの','つくったもの'],newL:['新しく作る：画用紙の色をえらぶ','あたらしく つくる：がようしの いろを えらぶ'],mkgo:['この色で作る','この いろで つくる'],keep:['残す','のこす'],kept:['つくったものに残しました','つくったものに のこしました'],saveFail:['保存できませんでした（容量不足の可能性）','ほぞん できませんでした（いっぱいかも）'],noWorks:['まだ作品がありません','まだ さくひんが ありません'],wSave:['再保存','もういちど ほぞん'],wDel:['削除','けす'],cfTop:['トップに戻ります。残していない作品は消えます。よろしいですか？','トップに もどります。のこして いない さくひんは きえます。いいですか？'],cfDelW:['この作品を削除します。よろしいですか？','この さくひんを けします。いいですか？'],noi:['ノイズ消し','ごみけし'],edg:['ふちの太さ','ふちの ふとさ'],cen:['中央の形だけ残す','まんなかの かたちだけ'],hol:['穴をうめる','あなを うめる'],tip:['※晴れた日の影や、壁・紙・地面に落ちた影がおすすめ。まず使いたい範囲を切り取り、「シルエット」で影の形を、塗りつぶしで塊になるときは「輪郭線」を試してください。「くろ・しろ はんてん」で白黒を入れ替えられます。','※はれた ひの かげや、かべ・かみ・じめんに おちた かげが おすすめ。まず つかいたい はんいを きりとって、「シルエット」で かげの かたちを、かたまりに なるときは「りんかくせん」を ためしてね。「くろ・しろ はんてん」で しろくろを いれかえられるよ。']};
 let mode=st.get('utsu_mode')==='hiragana'?'hiragana':'standard';
 const t=k=>D[k]?D[k][mode==='hiragana'?1:0]:k;
 const N=720,FONT='"Hiragino Sans","Yu Gothic",sans-serif';
@@ -234,45 +240,41 @@ on('bFlip','click',()=>{if(flipped)return;ask(t('cfFlip'),()=>{flipped=true;cons
 on('bDis','click',()=>ask(t('cfDis'),()=>{sides[0]={stamps:[],cache:null};sides[1]={stamps:[],cache:null};cur=0;flipped=false;temp=null;$('fl').style.transform='none';updPlates();updBtns();render()}));
 on('bDel','click',()=>{if(!temp)return;const p=temp.plate;plates=plates.filter(x=>x!==p);temp=null;savePlates();updPlates();updBtns();render()});
 // ---- 版ストック ----
-function savePlates(){try{st.set('utsu_plates',JSON.stringify(plates.map(p=>({id:p.id,url:p.url}))))}catch(e){}}
+function savePlates(){try{st.set('utsu_plates',JSON.stringify(plates.map(p=>({id:p.id,url:p.url,inv:!!p.inv,mode:p.mode||'sil'}))))}catch(e){}}
 function mkPlate(id,url){const p={id:id,url:url,w:0,h:0,img:new Image()};p.img.onload=()=>{p.w=p.img.naturalWidth;p.h=p.img.naturalHeight;sides.forEach(s=>s.cache=null);render()};p.img.src=url;return p}
-try{const a=JSON.parse(st.get('utsu_plates')||'[]');if(Array.isArray(a))a.slice(0,10).forEach(o=>{if(o&&o.url)plates.push(mkPlate(o.id,o.url))})}catch(e){}
+try{const a=JSON.parse(st.get('utsu_plates')||'[]');if(Array.isArray(a))a.slice(0,10).forEach(o=>{if(o&&o.url){const q=mkPlate(o.id,o.url);q.inv=!!o.inv;q.mode=o.mode||'sil';plates.push(q)}})}catch(e){}
 // ---- 輪郭抽出 ----
 let pm=null;
-const MX=320,MN=MX*MX;
-const B={a:new Float32Array(MN),b:new Float32Array(MN),d:new Float32Array(MN),lab:new Int32Array(MN),q:new Uint8Array(MN),o:new Uint8Array(MN),sk:new Int32Array(MN),ar:new Int32Array(MN+1),sx:new Float32Array(MN+1),sy:new Float32Array(MN+1)};
+const MX=400,MN=MX*MX;
+const B={a:new Float32Array(MN),d:new Float32Array(MN),f:new Float32Array(MN),g:new Float32Array(MN),t:new Float32Array(MN),s:new Float32Array(MN)};
 const srcC=document.createElement('canvas'),smC=document.createElement('canvas'),mc=document.createElement('canvas');
 let mim=null;
+function drawToSrc(src,iw,ih){const s1=Math.min(1,400/Math.max(iw,ih)),w1=Math.max(8,Math.round(iw*s1)),h1=Math.max(8,Math.round(ih*s1));srcC.width=w1;srcC.height=h1;srcC.getContext('2d').drawImage(src,0,0,w1,h1)}
+const clamp01=v=>v<0?0:v>1?1:v;
 function blur(src,dst,tmp,w,h,r){const n=2*r+1;
 for(let y=0;y<h;y++){const o=y*w;let s0=0;for(let d=-r;d<=r;d++)s0+=src[o+Math.min(w-1,Math.max(0,d))];for(let x=0;x<w;x++){tmp[o+x]=s0/n;s0+=src[o+Math.min(w-1,x+r+1)]-src[o+Math.max(0,x-r)]}}
 for(let x=0;x<w;x++){let s0=0;for(let d=-r;d<=r;d++)s0+=tmp[Math.min(h-1,Math.max(0,d))*w+x];for(let y=0;y<h;y++){dst[y*w+x]=s0/n;s0+=tmp[Math.min(h-1,y+r+1)*w+x]-tmp[Math.max(0,y-r)*w+x]}}}
-function clean(w,h,cen,minA,fill){const n=w*h,lab=B.lab,a=B.a,sk=B.sk;lab.fill(0,0,n);let c=0,best=0,bs=-1;
-for(let s0=0;s0<n;s0++){if(!a[s0]||lab[s0])continue;c++;let sp=0,ar=0,sx=0,sy=0;lab[s0]=c;sk[sp++]=s0;
-while(sp){const p=sk[--sp],x=p%w,y=(p/w)|0;ar++;sx+=x;sy+=y;
-if(x>0&&a[p-1]&&!lab[p-1]){lab[p-1]=c;sk[sp++]=p-1}
-if(x<w-1&&a[p+1]&&!lab[p+1]){lab[p+1]=c;sk[sp++]=p+1}
-if(y>0&&a[p-w]&&!lab[p-w]){lab[p-w]=c;sk[sp++]=p-w}
-if(y<h-1&&a[p+w]&&!lab[p+w]){lab[p+w]=c;sk[sp++]=p+w}}
-B.ar[c]=ar;B.sx[c]=sx/ar;B.sy[c]=sy/ar}
-if(cen){const dg=Math.hypot(w/2,h/2);for(let i=1;i<=c;i++){const sc=B.ar[i]*Math.max(.05,1-1.2*Math.hypot(B.sx[i]-w/2,B.sy[i]-h/2)/dg);if(sc>bs){bs=sc;best=i}}}
-const o=B.o;for(let i=0;i<n;i++){const l=lab[i];o[i]=(l&&(cen?l===best:B.ar[l]>=minA))?1:0}
-if(fill){const q=B.q;q.fill(0,0,n);let sp=0;const push=p=>{if(!o[p]&&!q[p]){q[p]=1;sk[sp++]=p}};
-for(let x=0;x<w;x++){push(x);push((h-1)*w+x)}for(let y=0;y<h;y++){push(y*w);push(y*w+w-1)}
-while(sp){const p=sk[--sp],x=p%w,y=(p/w)|0;if(x>0)push(p-1);if(x<w-1)push(p+1);if(y>0)push(p-w);if(y<h-1)push(p+w)}
-for(let i=0;i<n;i++)if(!o[i]&&!q[i])o[i]=1}
-for(let i=0;i<n;i++)a[i]=o[i]}
-function drawToSrc(src,iw,ih){const s1=Math.min(1,400/Math.max(iw,ih)),w1=Math.max(8,Math.round(iw*s1)),h1=Math.max(8,Math.round(ih*s1));srcC.width=w1;srcC.height=h1;srcC.getContext('2d').drawImage(src,0,0,w1,h1)}
-function analyzeSrc(){try{const w1=srcC.width,h1=srcC.height,s2=Math.min(1,MX/Math.max(w1,h1)),w=Math.max(8,Math.round(w1*s2)),h=Math.max(8,Math.round(h1*s2));
-smC.width=w;smC.height=h;const x=smC.getContext('2d');x.drawImage(srcC,0,0,w,h);srcC.width=1;srcC.height=1;
-const d=x.getImageData(0,0,w,h).data;
-let br=0,bg=0,bb=0,bn=0;const add=i=>{br+=d[i];bg+=d[i+1];bb+=d[i+2];bn++};
-for(let i=0;i<w;i++){add(i*4);add(((h-1)*w+i)*4)}for(let j=0;j<h;j++){add(j*w*4);add((j*w+w-1)*4)}br/=bn;bg/=bn;bb/=bn;
-const n=w*h;for(let i=0;i<n;i++)B.d[i]=Math.hypot(d[i*4]-br,d[i*4+1]-bg,d[i*4+2]-bb)/441;
-blur(B.d,B.d,B.b,w,h,1);smC.width=1;smC.height=1;
-const hs=new Array(64).fill(0);for(let i=0;i<n;i++)hs[Math.min(63,B.d[i]*64|0)]++;let sum=0;hs.forEach((c,i)=>sum+=i*c);let wB=0,sB=0,best=0,th=8;
-for(let i=0;i<64;i++){wB+=hs[i];if(!wB)continue;const wF=n-wB;if(!wF)break;sB+=i*hs[i];const mB=sB/wB,mF=(sum-sB)/wF,v=wB*wF*(mB-mF)*(mB-mF);if(v>best){best=v;th=i}}
-const t0=Math.max(5,Math.min(90,Math.round((th+1)/64*100)));$('rT').min=Math.max(3,t0-15);$('rT').max=Math.min(90,t0+15);$('rT').value=t0;
-mc.width=w;mc.height=h;mim=mc.getContext('2d').createImageData(w,h);pm={w:w,h:h,mask:mc,alpha:B.a,t0:t0};updMask()}catch(e){toast(t('imgErr'))}}
+function setStage(st){if(pm)pm.stage=st==='none'?'':st;$('stCrop').hidden=st!=='crop';$('stProc').hidden=st!=='proc';$('pmSave').hidden=st!=='proc'}
+function analyzeSrc(){try{const w=srcC.width,h=srcC.height,side=Math.min(w,h)*.8,x0=(w-side)/2,y0=(h-side)/2;
+mim=null;pm={stage:'crop',sw:w,sh:h,box:{x0:x0,y0:y0,x1:x0+side,y1:y0+side},w:0,h:0,mask:mc,alpha:B.a,mode:'sil',l0:30,e0:25};setStage('crop');drawCrop()}catch(e){toast(t('imgErr'))}}
+function drawCrop(){if(!pm||pm.stage!=='crop')return;const pv=$('pv'),w=pm.sw,h=pm.sh;if(pv.width!==w)pv.width=w;if(pv.height!==h)pv.height=h;
+const p=pv.getContext('2d'),b=pm.box,k=w/(pv.getBoundingClientRect().width||w);p.clearRect(0,0,w,h);p.drawImage(srcC,0,0);
+p.fillStyle='rgba(0,0,0,.45)';p.fillRect(0,0,w,b.y0);p.fillRect(0,b.y1,w,h-b.y1);p.fillRect(0,b.y0,b.x0,b.y1-b.y0);p.fillRect(b.x1,b.y0,w-b.x1,b.y1-b.y0);
+p.strokeStyle='#fff';p.lineWidth=2*k;p.strokeRect(b.x0,b.y0,b.x1-b.x0,b.y1-b.y0);p.setLineDash([6*k,4*k]);p.strokeStyle='#222';p.strokeRect(b.x0,b.y0,b.x1-b.x0,b.y1-b.y0);p.setLineDash([]);
+[[b.x0,b.y0],[b.x1,b.y0],[b.x1,b.y1],[b.x0,b.y1]].forEach(c=>{p.beginPath();p.arc(c[0],c[1],13*k,0,7);p.fillStyle='#fff';p.fill();p.strokeStyle='#222';p.lineWidth=2.5*k;p.stroke()})}
+function prepare(w,h){const n=w*h,d=B.d,f=B.f,g=B.g,R=Math.max(6,Math.round(Math.max(w,h)/6));
+blur(d,f,B.t,w,h,R);for(let i=0;i<n;i++)f[i]=d[i]-f[i];
+let hs=new Int32Array(64);for(let i=0;i<n;i++)hs[Math.max(0,Math.min(63,((f[i]+.5)*64)|0))]++;
+let sum=0;for(let i=0;i<64;i++)sum+=i*hs[i];let wB=0,sB=0,best=0,th=20;for(let i=0;i<64;i++){wB+=hs[i];if(!wB)continue;const wF=n-wB;if(!wF)break;sB+=i*hs[i];const mB=sB/wB,mF=(sum-sB)/wF,v=wB*wF*(mB-mF)*(mB-mF);if(v>best){best=v;th=i}}
+const thL=Math.max(-.35,Math.min(-.03,-.5+(th+1)/64));pm.l0=Math.round(50+thL*100);
+g.fill(0,0,n);blur(d,B.s,B.t,w,h,1);const s2=B.s;let mx=0;
+for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x,gx=-s2[i-w-1]-2*s2[i-1]-s2[i+w-1]+s2[i-w+1]+2*s2[i+1]+s2[i+w+1],gy=-s2[i-w-1]-2*s2[i-w]-s2[i-w+1]+s2[i+w-1]+2*s2[i+w]+s2[i+w+1],m=Math.hypot(gx,gy);g[i]=m;if(m>mx)mx=m}
+hs=new Int32Array(256);const m0=mx||1;for(let i=0;i<n;i++)hs[Math.min(255,(g[i]/m0*255)|0)]++;
+let acc=0,b99=255;for(let i=0;i<256;i++){acc+=hs[i];if(acc>=n*.99){b99=i;break}}const p99=Math.max(1e-6,(b99+1)/256*m0);
+hs=new Int32Array(100);for(let i=0;i<n;i++){const v=Math.min(1,g[i]/p99);g[i]=v;hs[Math.min(99,(v*100)|0)]++}
+acc=0;let b88=10;for(let i=0;i<100;i++){acc+=hs[i];if(acc>=n*.88){b88=i;break}}pm.e0=Math.max(5,Math.min(60,b88))}
+function setMode(m){pm.mode=m;$('mSil').setAttribute('aria-pressed',m==='sil'?'true':'false');$('mEdge').setAttribute('aria-pressed',m==='edge'?'true':'false');$('kWrap').hidden=m!=='edge';
+const v0=m==='sil'?pm.l0:pm.e0,r=$('rT');r.min=Math.max(0,v0-15);r.max=Math.min(100,v0+15);r.value=v0}
 function loadFallback(f){let u=null,img=null;
 const done=()=>{try{if(u)URL.revokeObjectURL(u)}catch(_){}u=null;if(img){img.onload=null;img.onerror=null;try{img.src=''}catch(_){}}img=null};
 try{img=new Image();u=URL.createObjectURL(f);
@@ -281,23 +283,38 @@ img.onerror=()=>{done();toast(t('imgErr'))};img.src=u}catch(e){done();toast(t('i
 function loadFile(f){if(!f)return;toast(t('loading'));
 try{if(typeof createImageBitmap==='function'){createImageBitmap(f,{resizeWidth:400,resizeQuality:'low'}).then(bm=>{try{drawToSrc(bm,bm.width,bm.height);try{bm.close()}catch(_){}analyzeSrc()}catch(e){toast(t('imgErr'))}}).catch(()=>loadFallback(f));return}}catch(e){}
 loadFallback(f)}
-function updMask(){if(!pm||!mim)return;try{const w=pm.w,h=pm.h,n=w*h,th=$('rT').value/100,inv=$('cInv').checked,r=+$('rS').value,a=B.a,d=B.d;$('oT').textContent=$('rT').value;
-for(let i=0;i<n;i++)a[i]=((d[i]>th)!==inv)?1:0;
-clean(w,h,true,0,true);
-if(r>0)blur(a,a,B.b,w,h,r);
-const lv=.5,dat=mim.data;
-for(let i=0;i<n;i++){let v=r>0?(a[i]-lv)*5+.5:a[i];v=v<0?0:v>1?1:v;a[i]=v;dat[i*4+3]=v*255}
+function updMask(){if(!pm||pm.stage!=='proc'||!mim)return;try{const w=pm.w,h=pm.h,n=w*h,a=B.a,v=+$('rT').value;
+if(pm.mode==='sil'){const thr=(v-50)/100,f=B.f;for(let i=0;i<n;i++)a[i]=clamp01((thr-f[i])/.08+.5)}
+else{const tg=v/100,g=B.g;for(let i=0;i<n;i++)a[i]=clamp01((g[i]-tg)*10);const kk=+$('rK').value;if(kk>0){blur(a,B.s,B.t,w,h,kk);for(let i=0;i<n;i++)a[i]=clamp01((B.s[i]-.15)*4)}}
+if($('cInv').checked)for(let i=0;i<n;i++)a[i]=1-a[i];
+const dat=mim.data;for(let i=0;i<n;i++)dat[i*4+3]=a[i]*255;
 mc.getContext('2d').putImageData(mim,0,0);
 const pv=$('pv');if(pv.width!==w)pv.width=w;if(pv.height!==h)pv.height=h;const p=pv.getContext('2d');p.fillStyle='#e9e4d8';p.fillRect(0,0,w,h);p.drawImage(mc,0,0)}catch(e){toast(t('imgErr'))}}
-['rT','rS','cInv'].forEach(id=>on(id,'input',updMask));
-on('bAdd','click',()=>{if(plates.length>=10){toast(t('full'));return}show('ovPlate')});
+let cd=null;
+function cpt(e){const r=$('pv').getBoundingClientRect(),k=pm.sw/(r.width||pm.sw);return{x:Math.max(0,Math.min(pm.sw,(e.clientX-r.left)*k)),y:Math.max(0,Math.min(pm.sh,(e.clientY-r.top)*k)),k:k}}
+on('pv','pointerdown',e=>{if(!pm||pm.stage!=='crop')return;e.preventDefault();try{$('pv').setPointerCapture(e.pointerId)}catch(_){}const q=cpt(e),b=pm.box,hr=26*q.k,cs=[[b.x0,b.y0],[b.x1,b.y0],[b.x1,b.y1],[b.x0,b.y1]];let hit=-1;cs.forEach((c,i)=>{if(Math.hypot(q.x-c[0],q.y-c[1])<hr)hit=i});
+if(hit>=0)cd={m:'c',i:hit};else if(q.x>b.x0&&q.x<b.x1&&q.y>b.y0&&q.y<b.y1)cd={m:'m',dx:q.x-b.x0,dy:q.y-b.y0};else cd=null});
+on('pv','pointermove',e=>{if(!cd||!pm||pm.stage!=='crop')return;e.preventDefault();const q=cpt(e),b=pm.box,MN2=24;
+if(cd.m==='c'){const i=cd.i;if(i===0||i===3)b.x0=Math.min(q.x,b.x1-MN2);else b.x1=Math.max(q.x,b.x0+MN2);if(i<2)b.y0=Math.min(q.y,b.y1-MN2);else b.y1=Math.max(q.y,b.y0+MN2)}
+else{const bw=b.x1-b.x0,bh=b.y1-b.y0,nx=Math.max(0,Math.min(pm.sw-bw,q.x-cd.dx)),ny=Math.max(0,Math.min(pm.sh-bh,q.y-cd.dy));b.x0=nx;b.y0=ny;b.x1=nx+bw;b.y1=ny+bh}drawCrop()});
+['pointerup','pointercancel'].forEach(ev=>on('pv',ev,()=>{cd=null}));
+
+['rT','rK','cInv'].forEach(id=>on(id,'input',updMask));
+on('bAdd','click',()=>{if(plates.length>=10){toast(t('full'));return}show('ovPlate');pm=null;mim=null;setStage('none');const pv0=$('pv');pv0.width=256;pv0.height=256;pv0.getContext('2d').clearRect(0,0,256,256)});
 on('bPick','click',()=>$('fPick').click());
 on('fPick','change',e=>{loadFile(e.target.files[0]);e.target.value=''});
-on('pmReset','click',()=>{try{if(!pm)return;$('rT').value=pm.t0;$('rS').value=2;$('cInv').checked=false;updMask()}catch(e){toast(t('imgErr'))}});
-on('pmCancel','click',()=>hide('ovPlate'));
-on('pmSave','click',()=>{try{if(!pm||!pm.mask){toast(t('noimg'));return}if(plates.length>=10){toast(t('full'));return}const w=pm.w,h=pm.h,a=pm.alpha;let x0=w,y0=h,x1=-1,y1=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(a[y*w+x]>.05){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+on('pmCrop','click',()=>{try{if(!pm||pm.stage!=='crop')return;const b=pm.box,x0=Math.max(0,Math.round(b.x0)),y0=Math.max(0,Math.round(b.y0)),cw=Math.max(8,Math.min(srcC.width-x0,Math.round(b.x1)-x0)),ch=Math.max(8,Math.min(srcC.height-y0,Math.round(b.y1)-y0)),s1=Math.min(1,MX/Math.max(cw,ch)),w=Math.max(8,Math.round(cw*s1)),h=Math.max(8,Math.round(ch*s1));
+smC.width=w;smC.height=h;const x=smC.getContext('2d');x.drawImage(srcC,x0,y0,cw,ch,0,0,w,h);const d=x.getImageData(0,0,w,h).data,n=w*h;smC.width=1;smC.height=1;
+for(let i=0;i<n;i++)B.d[i]=(d[i*4]*.299+d[i*4+1]*.587+d[i*4+2]*.114)/255;
+prepare(w,h);pm.w=w;pm.h=h;mc.width=w;mc.height=h;mim=mc.getContext('2d').createImageData(w,h);$('cInv').checked=false;$('rK').value=1;setMode('sil');setStage('proc');updMask()}catch(e){toast(t('imgErr'))}});
+on('mSil','click',()=>{if(pm&&pm.stage==='proc'){setMode('sil');updMask()}});
+on('mEdge','click',()=>{if(pm&&pm.stage==='proc'){setMode('edge');updMask()}});
+on('pmReset','click',()=>{try{if(!pm||pm.stage!=='proc')return;$('cInv').checked=false;$('rK').value=1;setMode('sil');updMask()}catch(e){toast(t('imgErr'))}});
+on('pmRecrop','click',()=>{if(!pm||!srcC||srcC.width<8)return;pm.stage='crop';setStage('crop');drawCrop()});
+on('pmCancel','click',()=>{pm=null;mim=null;srcC.width=1;srcC.height=1;hide('ovPlate')});
+on('pmSave','click',()=>{try{if(!pm||pm.stage!=='proc'||!pm.mask){toast(t('noimg'));return}if(plates.length>=10){toast(t('full'));return}const w=pm.w,h=pm.h,a=pm.alpha;let x0=w,y0=h,x1=-1,y1=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(a[y*w+x]>.05){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
 if(x1<0){toast(t('blank'));return}const cw=x1-x0+1,ch=y1-y0+1,c=document.createElement('canvas');c.width=cw;c.height=ch;c.getContext('2d').drawImage(pm.mask,x0,y0,cw,ch,0,0,cw,ch);
-const p=mkPlate(Date.now().toString(36)+Math.floor(Math.random()*999),c.toDataURL('image/png'));plates.push(p);savePlates();pm=null;hide('ovPlate');selPlate(p)}catch(e){toast(t('noimg'))}});
+const p=mkPlate(Date.now().toString(36)+Math.floor(Math.random()*999),c.toDataURL('image/png'));p.inv=$('cInv').checked;p.mode=pm.mode;plates.push(p);savePlates();pm=null;mim=null;srcC.width=1;srcC.height=1;hide('ovPlate');selPlate(p)}catch(e){toast(t('noimg'))}});
 // ---- 完成 ----
 let fin={rot:0,title:false};
 function drawFin(){const c=$('fc'),tt=$('tIn').value.trim(),H=fin.title?N+120:N;c.width=N;c.height=H;const x=c.getContext('2d'),sd=sides[cur];if(!sd.cache)buildCache(sd);

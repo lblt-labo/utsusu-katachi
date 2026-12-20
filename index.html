@@ -135,19 +135,19 @@ input[type=range]{accent-color:var(--ac)}
 <div class="row"><b id="side"></b><button id="bStamp" class="pri" style="flex:1;font-size:1.1rem" data-t="stamp" hidden></button></div>
 <div class="sec"><span data-t="plL"></span> <span id="cnt"></span></div>
 <div class="row"><button id="bAdd" class="pri" data-t="add"></button><button id="bDel" data-t="del"></button></div>
-<div id="plates"></div><p id="emptyMsg" style="font-size:.85rem"></p>
+<div id="plates"></div><p id="emptyMsg" style="font-size:.85rem"></p><p class="hint" data-t="mirrorNote"></p>
 <div class="sec" data-t="inkL"></div><div class="row" id="inks"></div>
 <div class="sec" data-t="actL"></div>
 <div class="row"><button id="bFlip" data-t="flip"></button><button id="bDis" data-t="dis"></button><button id="bFin" class="pri" data-t="fin"></button></div>
 </main>
 
 <div class="ov" id="ovHelp"><div class="box"><h2 data-t="hT"></h2>
-<ol><li data-t="s1"></li><li data-t="s2"></li><li data-t="s3"></li></ol><p style="font-size:.85rem;line-height:1.6" data-t="tip"></p><p class="hint" data-t="shadowNote"></p>
-<div class="row"><button class="modeb" data-m="standard">標準</button><button class="modeb" data-m="hiragana">ひらがな・やさしい言葉</button></div>
+<ol><li data-t="s1"></li><li data-t="s2"></li><li data-t="s3"></li></ol><p style="font-size:.85rem;line-height:1.6" data-t="tip"></p><p class="hint" data-t="shadowNote"></p><p class="hint" data-t="mirrorNote"></p>
+<div class="row"><button class="modeb" data-m="standard">標準</button><button class="modeb" data-m="hiragana">ひらがな・やさしいことば</button></div>
 <button class="pri" id="hClose" data-t="start" style="width:100%"></button></div></div>
 
 <div class="ov" id="ovSet"><div class="box"><h2 data-t="set"></h2>
-<label data-t="modeL"></label><div class="row"><button class="modeb" data-m="standard">標準</button><button class="modeb" data-m="hiragana">ひらがな・やさしい言葉</button></div>
+<label data-t="modeL"></label><div class="row"><button class="modeb" data-m="standard">標準</button><button class="modeb" data-m="hiragana">ひらがな・やさしいことば</button></div>
 <label data-t="themeL"></label><div class="row"><button class="themeb" data-th="light">ライト（あかるい）</button><button class="themeb" data-th="dark">ダーク（くらい）</button></div>
 <label><span data-t="pass"></span>：<b id="passSt"></b></label>
 <input type="password" id="pIn" inputmode="numeric" maxlength="4" placeholder="0000" autocomplete="off">
@@ -166,7 +166,7 @@ input[type=range]{accent-color:var(--ac)}
 <label><span data-t="thr2"></span></label><input type="range" id="rT" min="0" max="100" value="50">
 <div id="kWrap" hidden><label><span data-t="thick"></span></label><input type="range" id="rK" min="0" max="4" value="1"></div>
 <label><input type="checkbox" id="cInv"> <span data-t="inv"></span></label>
-<p class="hint" data-t="sdHint"></p>
+<p class="hint" data-t="mirrorNote"></p><p class="hint" data-t="sdHint"></p>
 <div class="row"><button id="pmReset" data-t="reset"></button><button id="pmRecrop" data-t="recrop"></button></div></div>
 <div class="row"><button id="pmSave" class="pri" data-t="save" hidden></button><button id="pmCancel" data-t="cancel"></button></div></div></div>
 
@@ -203,7 +203,7 @@ pass:['パスコード（4桁）','パスコード（4けた）'],pSet:['設定�
 lockT:['パスコードを入力','パスコードを いれて ください'],wrong:['違います','ちがいます'],fT:['完成','できあがり'],ttl:['タイトル','タイトル'],exp:['書き出し形式','かきだし'],only:['作品画像のみ（正方形）','さくひんの がぞうだけ（しかく）'],withT:['タイトル入り','タイトルいり'],
 rot:['作品を回転','さくひんを まわす'],dl:['PNGで保存','PNGで ほぞん'],back:['もどる','もどる'],close:['閉じる','とじる'],instBtn:['追加','ついか'],
 inst:['ホーム画面に追加してアプリとして使う','ホームがめんに ついかして アプリとして つかう'],instHint:['共有メニューから「ホーム画面に追加」を選んでください','きょうゆうメニューから「ホームがめんに ついか」を えらんでね'],
-done:['ぺったん！','ぺったん！'],noPlate:['先に版を選んでください','さきに はんを えらんでね'],side0:['おもて','おもて'],side1:['うら','うら'],untitled:['無題','むだい'],shadowNote:['この版の対象は物ではなく、光がつくる「影」です。ものそのものより、ゆかや壁に落ちたかげの方がきれいな形になります。','この はんの もとは ものでは なく、ひかりが つくる「かげ」だよ。ものそのものより、ゆかや かべに おちた かげの ほうが きれいな かたちに なるよ。'],delS:['消す','けす'],cfDelP:['この版を消します。よろしいですか？','この はんを けします。いいですか？'],tmpSave:['この端末に保存できないため、一時保存中です（アプリを閉じると消えます）','ほぞん できないので、いまだけ ほぞんして います（アプリを とじると きえるよ）'],imgErr:['読み込めませんでした。大きな写真は、前もって撮っておいた写真から選ぶとうまくいきやすいです','よみこめませんでした。おおきい しゃしんは まえもって とっておいた しゃしんから えらぶと うまくいきやすいよ'],pHint:['大きな写真で止まるときは、先に撮っておいた写真を「アルバム」から選ぶと安定します。','おおきい しゃしんは まえもって とっておいた しゃしんから えらぶと うまくいきやすいよ。'],loading:['読み込み中…','よみこみちゅう…'],themeL:['画面の明るさ','がめんの あかるさ'],actL:['③ 仕上げ','③ しあげ'],reset:['最初の設定にもどす','さいしょの せっていに もどす'],boxHint:['プレビューをなぞると、使いたい部分を四角で切り取れます（ちょんと触れると解除）','プレビューを なぞると、つかいたい ところを しかくで きりとれるよ（ちょんと さわると かいじょ）'],sdHint:['切り取った範囲の中で、周りより暗い所を影として拾います。黒い部分がスタンプになります。','きりとった なかで、まわりより くらい ところを かげと して ひろうよ。くろい ところが スタンプに なるよ。'],cropSum:['操作のヒント','そうさの ヒント'],zoom1:['等倍','ふつう'],zoom2:['拡大×2','おおきく ×2'],frReset:['枠をリセット','わくを もどす'],cropHint:['枠の中をドラッグで移動、丸と四角のハンドルで大きさ（縦横自由）、上の丸で回転（角度表示・0°/±90°/180°で吸着）。拡大中は枠の外をドラッグで画面を動かせます。','わくの なかを ドラッグで うごかす。まると しかくで おおきさ、うえの まるで まわす。おおきく しているときは わくの そとを ドラッグすると がめんが うごくよ。'],cropGo:['この範囲で切り取る','この はんいで きりとる'],mSil:['シルエット（影の形）','シルエット（かげの かたち）'],mEdge:['輪郭線（フチだけ）','りんかくせん（ふちだけ）'],thr2:['しきい値（影の濃さ）','しきい値（かげの こさ）'],thick:['線の太さ','せんの ふとさ'],recrop:['切り取りをやり直す','きりとりを やりなおす'],brt:['明るさ','あかるさ'],con:['コントラスト（くっきり）','コントラスト（くっきり）'],thrHint:['影が残るときは「抜け具合」を少しずつ動かします（形が崩れないよう、動かせる範囲は自動で絞っています）','かげが のこるときは「ぬけぐあい」を すこしずつ うごかしてね（かたちが くずれないよう、うごかせる はんいは しぼってあるよ）'],top:['← トップへ','← トップへ'],works:['つくったもの','つくったもの'],newL:['新しく作る：画用紙の色をえらぶ','あたらしく つくる：がようしの いろを えらぶ'],mkgo:['この色で作る','この いろで つくる'],keep:['残す','のこす'],kept:['つくったものに残しました','つくったものに のこしました'],saveFail:['保存できませんでした（容量不足の可能性）','ほぞん できませんでした（いっぱいかも）'],noWorks:['まだ作品がありません','まだ さくひんが ありません'],wSave:['再保存','もういちど ほぞん'],wDel:['削除','けす'],cfTop:['トップに戻ります。残していない作品は消えます。よろしいですか？','トップに もどります。のこして いない さくひんは きえます。いいですか？'],cfDelW:['この作品を削除します。よろしいですか？','この さくひんを けします。いいですか？'],noi:['ノイズ消し','ごみけし'],edg:['ふちの太さ','ふちの ふとさ'],cen:['中央の形だけ残す','まんなかの かたちだけ'],hol:['穴をうめる','あなを うめる'],tip:['※晴れた日の影や、壁・紙・地面に落ちた影がおすすめ。まず使いたい範囲を切り取り、「シルエット」で影の形を、塗りつぶしで塊になるときは「輪郭線」を試してください。「くろ・しろ はんてん」で白黒を入れ替えられます。','※はれた ひの かげや、かべ・かみ・じめんに おちた かげが おすすめ。まず つかいたい はんいを きりとって、「シルエット」で かげの かたちを、かたまりに なるときは「りんかくせん」を ためしてね。「くろ・しろ はんてん」で しろくろを いれかえられるよ。']};
+done:['ぺったん！','ぺったん！'],noPlate:['先に版を選んでください','さきに はんを えらんでね'],side0:['おもて','おもて'],side1:['うら','うら'],untitled:['無題','むだい'],shadowNote:['この版の対象は物ではなく、光がつくる「影」です。ものそのものより、ゆかや壁に落ちたかげの方がきれいな形になります。','この はんの もとは ものでは なく、ひかりが つくる「かげ」だよ。ものそのものより、ゆかや かべに おちた かげの ほうが きれいな かたちに なるよ。'],delS:['消す','けす'],cfDelP:['この版を消します。よろしいですか？','この はんを けします。いいですか？'],tmpSave:['この端末に保存できないため、一時保存中です（アプリを閉じると消えます）','ほぞん できないので、いまだけ ほぞんして います（アプリを とじると きえるよ）'],imgErr:['読み込めませんでした。大きな写真は、前もって撮っておいた写真から選ぶとうまくいきやすいです','よみこめませんでした。おおきい しゃしんは まえもって とっておいた しゃしんから えらぶと うまくいきやすいよ'],pHint:['大きな写真で止まるときは、先に撮っておいた写真を「アルバム」から選ぶと安定します。','おおきい しゃしんは まえもって とっておいた しゃしんから えらぶと うまくいきやすいよ。'],loading:['読み込み中…','よみこみちゅう…'],themeL:['画面の明るさ','がめんの あかるさ'],actL:['③ 仕上げ','③ しあげ'],reset:['最初の設定にもどす','さいしょの せっていに もどす'],boxHint:['プレビューをなぞると、使いたい部分を四角で切り取れます（ちょんと触れると解除）','プレビューを なぞると、つかいたい ところを しかくで きりとれるよ（ちょんと さわると かいじょ）'],sdHint:['切り取った範囲の中で、周りより暗い所を影として拾います。黒い部分がスタンプになります。','きりとった なかで、まわりより くらい ところを かげと して ひろうよ。くろい ところが スタンプに なるよ。'],mirrorNote:['スタンプのように押すので、出来上がる版は左右が反転します','すたんぷのように おすので、できあがる はんは みぎと ひだりが はんてんします'],cropSum:['操作のヒント','そうさの ヒント'],zoom1:['等倍','ふつう'],zoom2:['拡大×2','おおきく ×2'],frReset:['枠をリセット','わくを もどす'],cropHint:['枠の中をドラッグで移動、丸と四角のハンドルで大きさ（縦横自由）、上の丸で回転（角度表示・0°/±90°/180°で吸着）。拡大中は枠の外をドラッグで画面を動かせます。','わくの なかを ドラッグで うごかす。まると しかくで おおきさ、うえの まるで まわす。おおきく しているときは わくの そとを ドラッグすると がめんが うごくよ。'],cropGo:['この範囲で切り取る','この はんいで きりとる'],mSil:['シルエット（影の形）','シルエット（かげの かたち）'],mEdge:['輪郭線（フチだけ）','りんかくせん（ふちだけ）'],thr2:['しきい値（影の濃さ）','しきい値（かげの こさ）'],thick:['線の太さ','せんの ふとさ'],recrop:['切り取りをやり直す','きりとりを やりなおす'],brt:['明るさ','あかるさ'],con:['コントラスト（くっきり）','コントラスト（くっきり）'],thrHint:['影が残るときは「抜け具合」を少しずつ動かします（形が崩れないよう、動かせる範囲は自動で絞っています）','かげが のこるときは「ぬけぐあい」を すこしずつ うごかしてね（かたちが くずれないよう、うごかせる はんいは しぼってあるよ）'],top:['← トップへ','← トップへ'],works:['つくったもの','つくったもの'],newL:['新しく作る：画用紙の色をえらぶ','あたらしく つくる：がようしの いろを えらぶ'],mkgo:['この色で作る','この いろで つくる'],keep:['残す','のこす'],kept:['つくったものに残しました','つくったものに のこしました'],saveFail:['保存できませんでした（容量不足の可能性）','ほぞん できませんでした（いっぱいかも）'],noWorks:['まだ作品がありません','まだ さくひんが ありません'],wSave:['再保存','もういちど ほぞん'],wDel:['削除','けす'],cfTop:['トップに戻ります。残していない作品は消えます。よろしいですか？','トップに もどります。のこして いない さくひんは きえます。いいですか？'],cfDelW:['この作品を削除します。よろしいですか？','この さくひんを けします。いいですか？'],noi:['ノイズ消し','ごみけし'],edg:['ふちの太さ','ふちの ふとさ'],cen:['中央の形だけ残す','まんなかの かたちだけ'],hol:['穴をうめる','あなを うめる'],tip:['※晴れた日の影や、壁・紙・地面に落ちた影がおすすめ。まず使いたい範囲を切り取り、「シルエット」で影の形を、塗りつぶしで塊になるときは「輪郭線」を試してください。「くろ・しろ はんてん」で白黒を入れ替えられます。','※はれた ひの かげや、かべ・かみ・じめんに おちた かげが おすすめ。まず つかいたい はんいを きりとって、「シルエット」で かげの かたちを、かたまりに なるときは「りんかくせん」を ためしてね。「くろ・しろ はんてん」で しろくろを いれかえられるよ。']};
 let mode=st.get('utsu_mode')==='hiragana'?'hiragana':'standard';
 const t=k=>D[k]?D[k][mode==='hiragana'?1:0]:k;
 const N=720,FONT='"Hiragino Sans","Yu Gothic",sans-serif';
@@ -219,7 +219,7 @@ const show=id=>$(id)&&$(id).classList.add('on'),hide=id=>$(id)&&$(id).classList.
 const tc=new Map();
 function tintOf(p,k){const key=p.id+k;let c=tc.get(key);if(!c){c=document.createElement('canvas');c.width=p.w;c.height=p.h;const x=c.getContext('2d');x.fillStyle=INKC[k];x.fillRect(0,0,p.w,p.h);x.globalCompositeOperation='destination-in';x.drawImage(p.img,0,0);tc.set(key,c)}return c}
 function dims(s){const m=Math.max(s.plate.w,s.plate.h);return{w:s.size*s.plate.w/m,h:s.size*s.plate.h/m}}
-function drawStamp(x,s){try{if(!s.plate.w)return;const d=dims(s);x.save();x.translate(s.x,s.y);x.rotate(s.a);x.globalCompositeOperation=s.ink==='w'?'source-over':'multiply';x.globalAlpha=s.ink==='w'?.88:.93;x.drawImage(tintOf(s.plate,s.ink),-d.w/2,-d.h/2,d.w,d.h);x.restore()}catch(e){}}
+function drawStamp(x,s){try{if(!s.plate.w)return;const d=dims(s);x.save();x.translate(s.x,s.y);x.rotate(s.a);if(s.plate.mir)x.scale(-1,1);x.globalCompositeOperation=s.ink==='w'?'source-over':'multiply';x.globalAlpha=s.ink==='w'?.88:.93;x.drawImage(tintOf(s.plate,s.ink),-d.w/2,-d.h/2,d.w,d.h);x.restore()}catch(e){}}
 function buildCache(sd){const c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');x.fillStyle=PAPERS[paperIdx];x.fillRect(0,0,N,N);let r0=7;const rnd=()=>{r0=(r0*1664525+1013904223)>>>0;return r0/4294967296};
 for(let i=0;i<7000;i++){x.fillStyle=rnd()<.5?'rgba(0,0,0,.035)':'rgba(255,255,255,.07)';x.fillRect(rnd()*N,rnd()*N,1+rnd()*2.5,1+rnd()*2.5)}
 x.strokeStyle='rgba(120,100,70,.05)';for(let i=0;i<260;i++){const a=rnd()*N,b=rnd()*N;x.beginPath();x.moveTo(a,b);x.lineTo(a+rnd()*14-7,b+rnd()*14-7);x.stroke()}
@@ -266,9 +266,9 @@ on('bFlip','click',()=>{if(flipped)return;ask(t('cfFlip'),()=>{flipped=true;cons
 on('bDis','click',()=>ask(t('cfDis'),()=>{sides[0]={stamps:[],cache:null};sides[1]={stamps:[],cache:null};cur=0;flipped=false;temp=null;$('fl').style.transform='none';updPlates();updBtns();render()}));
 on('bDel','click',()=>{if(!temp)return;const p=temp.plate;ask(t('cfDelP'),()=>delPlate(p))});
 // ---- 版ストック ----
-function savePlates(){const v=JSON.stringify(plates.map(p=>({id:p.id,url:p.url,inv:!!p.inv,mode:p.mode||'sil'})));mem.utsu_plates=v;try{localStorage.setItem('utsu_plates',v);return true}catch(e){toast(t('tmpSave'));return false}}
+function savePlates(){const v=JSON.stringify(plates.map(p=>({id:p.id,url:p.url,inv:!!p.inv,mode:p.mode||'sil',mir:!!p.mir})));mem.utsu_plates=v;try{localStorage.setItem('utsu_plates',v);return true}catch(e){toast(t('tmpSave'));return false}}
 function mkPlate(id,url){const p={id:id,url:url,w:0,h:0,img:new Image()};p.img.onload=()=>{p.w=p.img.naturalWidth;p.h=p.img.naturalHeight;sides.forEach(s=>s.cache=null);render()};p.img.src=url;return p}
-try{const a=JSON.parse(st.get('utsu_plates')||'[]');if(Array.isArray(a))a.slice(0,10).forEach(o=>{if(o&&o.url){const q=mkPlate(o.id,o.url);q.inv=!!o.inv;q.mode=o.mode||'sil';plates.push(q)}})}catch(e){}
+try{const a=JSON.parse(st.get('utsu_plates')||'[]');if(Array.isArray(a))a.slice(0,10).forEach(o=>{if(o&&o.url){const q=mkPlate(o.id,o.url);q.inv=!!o.inv;q.mode=o.mode||'sil';q.mir=!!o.mir;plates.push(q)}})}catch(e){}
 // ---- 輪郭抽出 ----
 let pm=null;
 const MX=720,MN=MX*MX;
@@ -356,7 +356,7 @@ on('bAdd','click',()=>{if(plates.length>=10){toast(t('full'));return}show('ovPla
 on('bPick','click',()=>$('fPick').click());
 on('fPick','change',e=>{loadFile(e.target.files[0]);e.target.value=''});
 on('pmCrop','click',()=>{try{if(!pm||pm.stage!=='crop')return;const f=pm.fr,sc=Math.min(1,MX/Math.max(f.w,f.h)),cw=Math.max(16,Math.round(f.w*sc)),ch=Math.max(16,Math.round(f.h*sc));
-smC.width=cw;smC.height=ch;const x=smC.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cw,ch);x.save();x.translate(cw/2,ch/2);x.scale(cw/f.w,ch/f.h);x.rotate(-f.a);x.translate(-f.cx,-f.cy);x.drawImage(srcC,0,0);x.restore();
+smC.width=cw;smC.height=ch;const x=smC.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cw,ch);x.save();x.translate(cw,0);x.scale(-1,1);x.translate(cw/2,ch/2);x.scale(cw/f.w,ch/f.h);x.rotate(-f.a);x.translate(-f.cx,-f.cy);x.drawImage(srcC,0,0);x.restore();
 const d=x.getImageData(0,0,cw,ch).data,n=cw*ch;smC.width=1;smC.height=1;
 for(let i=0;i<n;i++)B.d[i]=(d[i*4]*.299+d[i*4+1]*.587+d[i*4+2]*.114)/255;
 prepare(cw,ch);pm.w=cw;pm.h=ch;mc.width=cw;mc.height=ch;mim=mc.getContext('2d').createImageData(cw,ch);$('cInv').checked=false;$('rK').value=1;setMode('sil');setStage('proc');updMask();if(plates.length>=10&&!pm.plate)toast(t('full'));else commitPlate()}catch(e){toast(t('imgErr'))}});
@@ -373,7 +373,7 @@ let p=pm.plate;if(!p&&plates.length>=10){toast(t('full'));return false}
 const sc=Math.min(1,512/Math.max(pm.w,pm.h)),oc=document.createElement('canvas');oc.width=Math.max(1,Math.round(pm.w*sc));oc.height=Math.max(1,Math.round(pm.h*sc));oc.getContext('2d').drawImage(pm.mask,0,0,oc.width,oc.height);const url=oc.toDataURL('image/png');
 if(!p){p=mkPlate(Date.now().toString(36)+Math.floor(Math.random()*999),url);plates.push(p);pm.plate=p}
 else{p.url=url;Array.from(tc.keys()).forEach(k=>{if(k.indexOf(p.id)===0)tc.delete(k)});p.img.src=url}
-p.inv=$('cInv').checked;p.mode=pm.mode;savePlates();updPlates();return true}
+p.inv=$('cInv').checked;p.mode=pm.mode;p.mir=true;savePlates();updPlates();return true}
 on('pmSave','click',()=>{try{if(!pm||pm.stage!=='proc'){toast(t('noimg'));return}const ok=commitPlate(),p=pm.plate;if(!ok&&!p)return;pm=null;mim=null;srcC.width=1;srcC.height=1;hide('ovPlate');if(p&&!(temp&&temp.plate===p))selPlate(p)}catch(e){toast(t('imgErr'))}});
 // ---- 完成 ----
 let fin={rot:0,title:false};

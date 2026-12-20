@@ -109,6 +109,7 @@ input[type=range]{accent-color:var(--ac)}
 #plates .th{aspect-ratio:1;width:100%;padding:2px;position:relative}
 #plates .dl{aspect-ratio:auto;width:100%;min-height:44px;font-size:.72rem;padding:2px;background:transparent}
 #plates .slot{aspect-ratio:1;border:1px dashed var(--bd);display:flex;align-items:center;justify-content:center;opacity:.55;font-size:.8rem;border-radius:4px}
+#plates .th img{outline:1px solid var(--bd)}
 </style>
 </head>
 <body>
@@ -178,7 +179,7 @@ function init(){
 const $=id=>document.getElementById(id),on=(id,ev,fn)=>{const e=$(id);if(e)e.addEventListener(ev,fn)};
 const mem={},st={get(k){try{const v=localStorage.getItem(k);if(v!==null)return v}catch(e){}return k in mem?mem[k]:null},set(k,v){mem[k]=v;try{localStorage.setItem(k,v)}catch(e){}},del(k){delete mem[k];try{localStorage.removeItem(k)}catch(e){}}};
 const D={sub:['影のかたちを、うつして楽しむアプリ','かげのかたちを、うつしてたのしむあぷり'],help:['？使い方','？つかいかた'],set:['⚙設定','⚙せってい'],hT:['はじめに','はじめに'],
-s1:['外や室内のきれいな影の写真を撮る','そとや しつないの きれいな かげの しゃしんを とる'],s2:['切り取って版（はん）にする','きりとって はんに する'],s3:['画用紙に色を重ねてスタンプにする','がようしに いろを かさねて スタンプに する'],
+s1:['外や室内のきれいな影の写真を撮る','そとや しつないの きれいな かげの しゃしんを とる'],s2:['枠を回して切り取り、版（はん）にする','わくを まわして きりとり、はんに する'],s3:['画用紙に色を重ねてスタンプにする','がようしに いろを かさねて スタンプに する'],
 start:['はじめる','はじめる'],modeL:['表記','ひょうき'],papL:['画用紙の色','がようしの いろ'],inkL:['② インクをえらぶ','② インクを えらぶ'],plL:['① 版をつくる・えらぶ','① はんを つくる・えらぶ'],
 i_r:['赤','あか'],i_b:['青','あお'],i_y:['黄','き'],i_g:['緑','みどり'],i_w:['白','しろ'],
 add:['＋版をつくる（影の写真から）','＋はんを つくる（かげの しゃしんから）'],del:['選んだ版を消す','えらんだ はんを けす'],stamp:['ここに押す！','ここに おす！'],flip:['裏にする（あと1回）','うらに する（あと1かい）'],flipd:['裏にした','うらに した'],dis:['はじめから','はじめから'],fin:['完成','かんせい'],
@@ -190,7 +191,7 @@ pass:['パスコード（4桁）','パスコード（4けた）'],pSet:['設定�
 lockT:['パスコードを入力','パスコードを いれて ください'],wrong:['違います','ちがいます'],fT:['完成','できあがり'],ttl:['タイトル','タイトル'],exp:['書き出し形式','かきだし'],only:['作品画像のみ（正方形）','さくひんの がぞうだけ（しかく）'],withT:['タイトル入り','タイトルいり'],
 rot:['作品を回転','さくひんを まわす'],dl:['PNGで保存','PNGで ほぞん'],back:['もどる','もどる'],close:['閉じる','とじる'],instBtn:['追加','ついか'],
 inst:['ホーム画面に追加してアプリとして使う','ホームがめんに ついかして アプリとして つかう'],instHint:['共有メニューから「ホーム画面に追加」を選んでください','きょうゆうメニューから「ホームがめんに ついか」を えらんでね'],
-done:['ぺったん！','ぺったん！'],noPlate:['先に版を選んでください','さきに はんを えらんでね'],side0:['おもて','おもて'],side1:['うら','うら'],untitled:['無題','むだい'],shadowNote:['この版の対象は物ではなく、光がつくる「影」です。ものそのものより、ゆかや壁に落ちたかげの方がきれいな形になります。','この はんの もとは ものでは なく、ひかりが つくる「かげ」だよ。ものそのものより、ゆかや かべに おちた かげの ほうが きれいな かたちに なるよ。'],delS:['消す','けす'],cfDelP:['この版を消します。よろしいですか？','この はんを けします。いいですか？'],tmpSave:['この端末に保存できないため、一時保存中です（アプリを閉じると消えます）','ほぞん できないので、いまだけ ほぞんして います（アプリを とじると きえるよ）'],imgErr:['読み込めませんでした。大きな写真は、前もって撮っておいた写真から選ぶとうまくいきやすいです','よみこめませんでした。おおきい しゃしんは まえもって とっておいた しゃしんから えらぶと うまくいきやすいよ'],pHint:['大きな写真で止まるときは、先に撮っておいた写真を「アルバム」から選ぶと安定します。','おおきい しゃしんは まえもって とっておいた しゃしんから えらぶと うまくいきやすいよ。'],loading:['読み込み中…','よみこみちゅう…'],themeL:['画面の明るさ','がめんの あかるさ'],actL:['③ 仕上げ','③ しあげ'],reset:['最初の設定にもどす','さいしょの せっていに もどす'],boxHint:['プレビューをなぞると、使いたい部分を四角で切り取れます（ちょんと触れると解除）','プレビューを なぞると、つかいたい ところを しかくで きりとれるよ（ちょんと さわると かいじょ）'],sdHint:['切り取った範囲の中で、周りより暗い所を影として拾います。黒い部分がスタンプになります。','きりとった なかで、まわりより くらい ところを かげと して ひろうよ。くろい ところが スタンプに なるよ。'],cropHint:['写真の上で、四隅の丸いハンドルをドラッグして範囲を決めます。枠の中をドラッグすると動かせます。使いたい影の部分だけを囲んでください。','しゃしんの うえで、よすみの まるを ドラッグして はんいを きめてね。わくの なかを ドラッグすると うごくよ。つかいたい かげの ところだけ かこんでね。'],cropGo:['この範囲で切り取る','この はんいで きりとる'],mSil:['シルエット（影の形）','シルエット（かげの かたち）'],mEdge:['輪郭線（フチだけ）','りんかくせん（ふちだけ）'],thr2:['しきい値（影の濃さ）','しきい値（かげの こさ）'],thick:['線の太さ','せんの ふとさ'],recrop:['切り取りをやり直す','きりとりを やりなおす'],brt:['明るさ','あかるさ'],con:['コントラスト（くっきり）','コントラスト（くっきり）'],thrHint:['影が残るときは「抜け具合」を少しずつ動かします（形が崩れないよう、動かせる範囲は自動で絞っています）','かげが のこるときは「ぬけぐあい」を すこしずつ うごかしてね（かたちが くずれないよう、うごかせる はんいは しぼってあるよ）'],top:['← トップへ','← トップへ'],works:['つくったもの','つくったもの'],newL:['新しく作る：画用紙の色をえらぶ','あたらしく つくる：がようしの いろを えらぶ'],mkgo:['この色で作る','この いろで つくる'],keep:['残す','のこす'],kept:['つくったものに残しました','つくったものに のこしました'],saveFail:['保存できませんでした（容量不足の可能性）','ほぞん できませんでした（いっぱいかも）'],noWorks:['まだ作品がありません','まだ さくひんが ありません'],wSave:['再保存','もういちど ほぞん'],wDel:['削除','けす'],cfTop:['トップに戻ります。残していない作品は消えます。よろしいですか？','トップに もどります。のこして いない さくひんは きえます。いいですか？'],cfDelW:['この作品を削除します。よろしいですか？','この さくひんを けします。いいですか？'],noi:['ノイズ消し','ごみけし'],edg:['ふちの太さ','ふちの ふとさ'],cen:['中央の形だけ残す','まんなかの かたちだけ'],hol:['穴をうめる','あなを うめる'],tip:['※晴れた日の影や、壁・紙・地面に落ちた影がおすすめ。まず使いたい範囲を切り取り、「シルエット」で影の形を、塗りつぶしで塊になるときは「輪郭線」を試してください。「くろ・しろ はんてん」で白黒を入れ替えられます。','※はれた ひの かげや、かべ・かみ・じめんに おちた かげが おすすめ。まず つかいたい はんいを きりとって、「シルエット」で かげの かたちを、かたまりに なるときは「りんかくせん」を ためしてね。「くろ・しろ はんてん」で しろくろを いれかえられるよ。']};
+done:['ぺったん！','ぺったん！'],noPlate:['先に版を選んでください','さきに はんを えらんでね'],side0:['おもて','おもて'],side1:['うら','うら'],untitled:['無題','むだい'],shadowNote:['この版の対象は物ではなく、光がつくる「影」です。ものそのものより、ゆかや壁に落ちたかげの方がきれいな形になります。','この はんの もとは ものでは なく、ひかりが つくる「かげ」だよ。ものそのものより、ゆかや かべに おちた かげの ほうが きれいな かたちに なるよ。'],delS:['消す','けす'],cfDelP:['この版を消します。よろしいですか？','この はんを けします。いいですか？'],tmpSave:['この端末に保存できないため、一時保存中です（アプリを閉じると消えます）','ほぞん できないので、いまだけ ほぞんして います（アプリを とじると きえるよ）'],imgErr:['読み込めませんでした。大きな写真は、前もって撮っておいた写真から選ぶとうまくいきやすいです','よみこめませんでした。おおきい しゃしんは まえもって とっておいた しゃしんから えらぶと うまくいきやすいよ'],pHint:['大きな写真で止まるときは、先に撮っておいた写真を「アルバム」から選ぶと安定します。','おおきい しゃしんは まえもって とっておいた しゃしんから えらぶと うまくいきやすいよ。'],loading:['読み込み中…','よみこみちゅう…'],themeL:['画面の明るさ','がめんの あかるさ'],actL:['③ 仕上げ','③ しあげ'],reset:['最初の設定にもどす','さいしょの せっていに もどす'],boxHint:['プレビューをなぞると、使いたい部分を四角で切り取れます（ちょんと触れると解除）','プレビューを なぞると、つかいたい ところを しかくで きりとれるよ（ちょんと さわると かいじょ）'],sdHint:['切り取った範囲の中で、周りより暗い所を影として拾います。黒い部分がスタンプになります。','きりとった なかで、まわりより くらい ところを かげと して ひろうよ。くろい ところが スタンプに なるよ。'],cropHint:['写真の上の四角い枠を、ドラッグで動かせます。四隅の丸で大きさ（縦横比は固定）、上の丸で回転できます。回転中は角度が出て、0°・±90°・180°付近ではピタッと吸着します。','しゃしんの うえの しかくい わくを ドラッグで うごかせるよ。よすみの まるで おおきさ（かたちは そのまま）、うえの まるで まわせるよ。0°・±90°・180°の ちかくで ピタッと とまるよ。'],cropGo:['この範囲で切り取る','この はんいで きりとる'],mSil:['シルエット（影の形）','シルエット（かげの かたち）'],mEdge:['輪郭線（フチだけ）','りんかくせん（ふちだけ）'],thr2:['しきい値（影の濃さ）','しきい値（かげの こさ）'],thick:['線の太さ','せんの ふとさ'],recrop:['切り取りをやり直す','きりとりを やりなおす'],brt:['明るさ','あかるさ'],con:['コントラスト（くっきり）','コントラスト（くっきり）'],thrHint:['影が残るときは「抜け具合」を少しずつ動かします（形が崩れないよう、動かせる範囲は自動で絞っています）','かげが のこるときは「ぬけぐあい」を すこしずつ うごかしてね（かたちが くずれないよう、うごかせる はんいは しぼってあるよ）'],top:['← トップへ','← トップへ'],works:['つくったもの','つくったもの'],newL:['新しく作る：画用紙の色をえらぶ','あたらしく つくる：がようしの いろを えらぶ'],mkgo:['この色で作る','この いろで つくる'],keep:['残す','のこす'],kept:['つくったものに残しました','つくったものに のこしました'],saveFail:['保存できませんでした（容量不足の可能性）','ほぞん できませんでした（いっぱいかも）'],noWorks:['まだ作品がありません','まだ さくひんが ありません'],wSave:['再保存','もういちど ほぞん'],wDel:['削除','けす'],cfTop:['トップに戻ります。残していない作品は消えます。よろしいですか？','トップに もどります。のこして いない さくひんは きえます。いいですか？'],cfDelW:['この作品を削除します。よろしいですか？','この さくひんを けします。いいですか？'],noi:['ノイズ消し','ごみけし'],edg:['ふちの太さ','ふちの ふとさ'],cen:['中央の形だけ残す','まんなかの かたちだけ'],hol:['穴をうめる','あなを うめる'],tip:['※晴れた日の影や、壁・紙・地面に落ちた影がおすすめ。まず使いたい範囲を切り取り、「シルエット」で影の形を、塗りつぶしで塊になるときは「輪郭線」を試してください。「くろ・しろ はんてん」で白黒を入れ替えられます。','※はれた ひの かげや、かべ・かみ・じめんに おちた かげが おすすめ。まず つかいたい はんいを きりとって、「シルエット」で かげの かたちを、かたまりに なるときは「りんかくせん」を ためしてね。「くろ・しろ はんてん」で しろくろを いれかえられるよ。']};
 let mode=st.get('utsu_mode')==='hiragana'?'hiragana':'standard';
 const t=k=>D[k]?D[k][mode==='hiragana'?1:0]:k;
 const N=720,FONT='"Hiragino Sans","Yu Gothic",sans-serif';
@@ -268,13 +269,19 @@ function blur(src,dst,tmp,w,h,r){const n=2*r+1;
 for(let y=0;y<h;y++){const o=y*w;let s0=0;for(let d=-r;d<=r;d++)s0+=src[o+Math.min(w-1,Math.max(0,d))];for(let x=0;x<w;x++){tmp[o+x]=s0/n;s0+=src[o+Math.min(w-1,x+r+1)]-src[o+Math.max(0,x-r)]}}
 for(let x=0;x<w;x++){let s0=0;for(let d=-r;d<=r;d++)s0+=tmp[Math.min(h-1,Math.max(0,d))*w+x];for(let y=0;y<h;y++){dst[y*w+x]=s0/n;s0+=tmp[Math.min(h-1,y+r+1)*w+x]-tmp[Math.max(0,y-r)*w+x]}}}
 function setStage(st){if(pm)pm.stage=st==='none'?'':st;$('stCrop').hidden=st!=='crop';$('stProc').hidden=st!=='proc';$('pmSave').hidden=st!=='proc'}
-function analyzeSrc(){try{const w=srcC.width,h=srcC.height,side=Math.min(w,h)*.8,x0=(w-side)/2,y0=(h-side)/2;
-mim=null;pm={stage:'crop',sw:w,sh:h,box:{x0:x0,y0:y0,x1:x0+side,y1:y0+side},w:0,h:0,mask:mc,alpha:B.a,mode:'sil',l0:30,e0:25};setStage('crop');drawCrop()}catch(e){toast(t('imgErr'))}}
+function analyzeSrc(){try{const w=srcC.width,h=srcC.height;
+mim=null;pm={stage:'crop',sw:w,sh:h,fr:{cx:w/2,cy:h/2,s:Math.min(w,h)*.8,a:0},w:0,h:0,mask:mc,alpha:B.a,mode:'sil',l0:30,e0:25};setStage('crop');drawCrop()}catch(e){toast(t('imgErr'))}}
+function fg(f,k){const c=Math.cos(f.a),s0=Math.sin(f.a),h=f.s/2,tr=(u,v)=>({x:f.cx+u*c-v*s0,y:f.cy+u*s0+v*c});return{c:[tr(-h,-h),tr(h,-h),tr(h,h),tr(-h,h)],top:tr(0,-h),rot:tr(0,-h-46*k)}}
+function degOf(a){let d=a*180/Math.PI;d=((d%360)+540)%360-180;return d}
 function drawCrop(){if(!pm||pm.stage!=='crop')return;const pv=$('pv'),w=pm.sw,h=pm.sh;if(pv.width!==w)pv.width=w;if(pv.height!==h)pv.height=h;
-const p=pv.getContext('2d'),b=pm.box,k=w/(pv.getBoundingClientRect().width||w);p.clearRect(0,0,w,h);p.drawImage(srcC,0,0);
-p.fillStyle='rgba(0,0,0,.45)';p.fillRect(0,0,w,b.y0);p.fillRect(0,b.y1,w,h-b.y1);p.fillRect(0,b.y0,b.x0,b.y1-b.y0);p.fillRect(b.x1,b.y0,w-b.x1,b.y1-b.y0);
-p.strokeStyle='#fff';p.lineWidth=2*k;p.strokeRect(b.x0,b.y0,b.x1-b.x0,b.y1-b.y0);p.setLineDash([6*k,4*k]);p.strokeStyle='#222';p.strokeRect(b.x0,b.y0,b.x1-b.x0,b.y1-b.y0);p.setLineDash([]);
-[[b.x0,b.y0],[b.x1,b.y0],[b.x1,b.y1],[b.x0,b.y1]].forEach(c=>{p.beginPath();p.arc(c[0],c[1],13*k,0,7);p.fillStyle='#fff';p.fill();p.strokeStyle='#222';p.lineWidth=2.5*k;p.stroke()})}
+const p=pv.getContext('2d'),f=pm.fr,k=w/(pv.getBoundingClientRect().width||w),g=fg(f,k);p.clearRect(0,0,w,h);p.drawImage(srcC,0,0);
+const poly=()=>{p.beginPath();g.c.forEach((q,i)=>i?p.lineTo(q.x,q.y):p.moveTo(q.x,q.y));p.closePath()};
+p.fillStyle='rgba(0,0,0,.45)';p.beginPath();p.rect(0,0,w,h);g.c.forEach((q,i)=>i?p.lineTo(q.x,q.y):p.moveTo(q.x,q.y));p.closePath();p.fill('evenodd');
+p.strokeStyle='#fff';p.lineWidth=2*k;poly();p.stroke();p.setLineDash([6*k,4*k]);p.strokeStyle='#222';poly();p.stroke();p.setLineDash([]);
+p.strokeStyle='#222';p.lineWidth=2*k;p.beginPath();p.moveTo(g.top.x,g.top.y);p.lineTo(g.rot.x,g.rot.y);p.stroke();
+const dot=q=>{p.beginPath();p.arc(q.x,q.y,13*k,0,7);p.fillStyle='#fff';p.fill();p.strokeStyle='#222';p.lineWidth=2.5*k;p.stroke()};
+g.c.forEach(dot);dot(g.rot);p.fillStyle='#222';p.font='bold '+(15*k)+'px sans-serif';p.textAlign='center';p.textBaseline='middle';p.fillText('↻',g.rot.x,g.rot.y+1*k);
+const lab=Math.round(degOf(f.a))+'°';p.font='bold '+(16*k)+'px sans-serif';p.textAlign='left';p.lineWidth=4*k;p.strokeStyle='#fff';p.strokeText(lab,g.rot.x+20*k,g.rot.y);p.fillStyle='#222';p.fillText(lab,g.rot.x+20*k,g.rot.y)}
 function prepare(w,h){const n=w*h,d=B.d,f=B.f,g=B.g,R=Math.max(6,Math.round(Math.max(w,h)/6));
 blur(d,f,B.t,w,h,R);for(let i=0;i<n;i++)f[i]=d[i]-f[i];
 let hs=new Int32Array(64);for(let i=0;i<n;i++)hs[Math.max(0,Math.min(63,((f[i]+.5)*64)|0))]++;
@@ -305,21 +312,24 @@ mc.getContext('2d').putImageData(mim,0,0);
 const pv=$('pv');if(pv.width!==w)pv.width=w;if(pv.height!==h)pv.height=h;const p=pv.getContext('2d');p.fillStyle='#e9e4d8';p.fillRect(0,0,w,h);p.drawImage(mc,0,0);schedCommit()}catch(e){toast(t('imgErr'))}}
 let cd=null;
 function cpt(e){const r=$('pv').getBoundingClientRect(),k=pm.sw/(r.width||pm.sw);return{x:Math.max(0,Math.min(pm.sw,(e.clientX-r.left)*k)),y:Math.max(0,Math.min(pm.sh,(e.clientY-r.top)*k)),k:k}}
-on('pv','pointerdown',e=>{if(!pm||pm.stage!=='crop')return;e.preventDefault();try{$('pv').setPointerCapture(e.pointerId)}catch(_){}const q=cpt(e),b=pm.box,hr=26*q.k,cs=[[b.x0,b.y0],[b.x1,b.y0],[b.x1,b.y1],[b.x0,b.y1]];let hit=-1;cs.forEach((c,i)=>{if(Math.hypot(q.x-c[0],q.y-c[1])<hr)hit=i});
-if(hit>=0)cd={m:'c',i:hit};else if(q.x>b.x0&&q.x<b.x1&&q.y>b.y0&&q.y<b.y1)cd={m:'m',dx:q.x-b.x0,dy:q.y-b.y0};else cd=null});
-on('pv','pointermove',e=>{if(!cd||!pm||pm.stage!=='crop')return;e.preventDefault();const q=cpt(e),b=pm.box,MN2=24;
-if(cd.m==='c'){const i=cd.i;if(i===0||i===3)b.x0=Math.min(q.x,b.x1-MN2);else b.x1=Math.max(q.x,b.x0+MN2);if(i<2)b.y0=Math.min(q.y,b.y1-MN2);else b.y1=Math.max(q.y,b.y0+MN2)}
-else{const bw=b.x1-b.x0,bh=b.y1-b.y0,nx=Math.max(0,Math.min(pm.sw-bw,q.x-cd.dx)),ny=Math.max(0,Math.min(pm.sh-bh,q.y-cd.dy));b.x0=nx;b.y0=ny;b.x1=nx+bw;b.y1=ny+bh}drawCrop()});
+on('pv','pointerdown',e=>{if(!pm||pm.stage!=='crop')return;e.preventDefault();try{$('pv').setPointerCapture(e.pointerId)}catch(_){}const q=cpt(e),f=pm.fr,g=fg(f,q.k),hr=26*q.k;
+if(Math.hypot(q.x-g.rot.x,q.y-g.rot.y)<hr)cd={m:'r'};
+else if(g.c.some(c=>Math.hypot(q.x-c.x,q.y-c.y)<hr))cd={m:'s',d0:Math.max(10,Math.hypot(q.x-f.cx,q.y-f.cy)),s0:f.s};
+else{const dx=q.x-f.cx,dy=q.y-f.cy,co=Math.cos(-f.a),si=Math.sin(-f.a),u=dx*co-dy*si,v=dx*si+dy*co;cd=(Math.abs(u)<=f.s/2&&Math.abs(v)<=f.s/2)?{m:'m',dx:f.cx-q.x,dy:f.cy-q.y}:null}});
+on('pv','pointermove',e=>{if(!cd||!pm||pm.stage!=='crop')return;e.preventDefault();const q=cpt(e),f=pm.fr;
+if(cd.m==='r'){let d=degOf(Math.atan2(q.y-f.cy,q.x-f.cx)+Math.PI/2);[0,90,-90,180,-180].forEach(tg=>{if(Math.abs(d-tg)<=4)d=tg});f.a=d*Math.PI/180}
+else if(cd.m==='s'){f.s=Math.max(24,Math.min(2*Math.max(pm.sw,pm.sh),cd.s0*Math.hypot(q.x-f.cx,q.y-f.cy)/cd.d0))}
+else{f.cx=Math.max(0,Math.min(pm.sw,q.x+cd.dx));f.cy=Math.max(0,Math.min(pm.sh,q.y+cd.dy))}drawCrop()});
 ['pointerup','pointercancel'].forEach(ev=>on('pv',ev,()=>{cd=null}));
-
 ['rT','rK','cInv'].forEach(id=>on(id,'input',updMask));
 on('bAdd','click',()=>{if(plates.length>=10){toast(t('full'));return}show('ovPlate');pm=null;mim=null;setStage('none');const pv0=$('pv');pv0.width=256;pv0.height=256;pv0.getContext('2d').clearRect(0,0,256,256)});
 on('bPick','click',()=>$('fPick').click());
 on('fPick','change',e=>{loadFile(e.target.files[0]);e.target.value=''});
-on('pmCrop','click',()=>{try{if(!pm||pm.stage!=='crop')return;const b=pm.box,x0=Math.max(0,Math.round(b.x0)),y0=Math.max(0,Math.round(b.y0)),cw=Math.max(8,Math.min(srcC.width-x0,Math.round(b.x1)-x0)),ch=Math.max(8,Math.min(srcC.height-y0,Math.round(b.y1)-y0)),s1=Math.min(1,MX/Math.max(cw,ch)),w=Math.max(8,Math.round(cw*s1)),h=Math.max(8,Math.round(ch*s1));
-smC.width=w;smC.height=h;const x=smC.getContext('2d');x.drawImage(srcC,x0,y0,cw,ch,0,0,w,h);const d=x.getImageData(0,0,w,h).data,n=w*h;smC.width=1;smC.height=1;
+on('pmCrop','click',()=>{try{if(!pm||pm.stage!=='crop')return;const f=pm.fr,S=Math.max(16,Math.min(MX,Math.round(f.s)));
+smC.width=S;smC.height=S;const x=smC.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,S,S);x.save();x.translate(S/2,S/2);const kk=S/f.s;x.scale(kk,kk);x.rotate(-f.a);x.translate(-f.cx,-f.cy);x.drawImage(srcC,0,0);x.restore();
+const d=x.getImageData(0,0,S,S).data,n=S*S;smC.width=1;smC.height=1;
 for(let i=0;i<n;i++)B.d[i]=(d[i*4]*.299+d[i*4+1]*.587+d[i*4+2]*.114)/255;
-prepare(w,h);pm.w=w;pm.h=h;mc.width=w;mc.height=h;mim=mc.getContext('2d').createImageData(w,h);$('cInv').checked=false;$('rK').value=1;setMode('sil');setStage('proc');updMask();if(plates.length>=10&&!pm.plate)toast(t('full'));else commitPlate()}catch(e){toast(t('imgErr'))}});
+prepare(S,S);pm.w=S;pm.h=S;mc.width=S;mc.height=S;mim=mc.getContext('2d').createImageData(S,S);$('cInv').checked=false;$('rK').value=1;setMode('sil');setStage('proc');updMask();if(plates.length>=10&&!pm.plate)toast(t('full'));else commitPlate()}catch(e){toast(t('imgErr'))}});
 on('mSil','click',()=>{if(pm&&pm.stage==='proc'){setMode('sil');updMask()}});
 on('mEdge','click',()=>{if(pm&&pm.stage==='proc'){setMode('edge');updMask()}});
 on('pmReset','click',()=>{try{if(!pm||pm.stage!=='proc')return;$('cInv').checked=false;$('rK').value=1;setMode('sil');updMask()}catch(e){toast(t('imgErr'))}});
@@ -327,11 +337,10 @@ on('pmRecrop','click',()=>{if(!pm||!srcC||srcC.width<8)return;pm.stage='crop';se
 on('pmCancel','click',()=>{try{commitPlate()}catch(_){}pm=null;mim=null;srcC.width=1;srcC.height=1;hide('ovPlate')});
 let commitT=0;
 function schedCommit(){clearTimeout(commitT);commitT=setTimeout(()=>{try{commitPlate()}catch(e){}},600)}
-function commitPlate(){clearTimeout(commitT);if(!pm||pm.stage!=='proc'||!pm.mask||!mim)return false;const w=pm.w,h=pm.h,a=B.a;let x0=w,y0=h,x1=-1,y1=-1;
-for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(a[y*w+x]>.05){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
-if(x1<0){toast(t('blank'));return false}
+function commitPlate(){clearTimeout(commitT);if(!pm||pm.stage!=='proc'||!pm.mask||!mim)return false;const n=pm.w*pm.h,a=B.a;let any=false;for(let i=0;i<n;i++)if(a[i]>.05){any=true;break}
+if(!any){toast(t('blank'));return false}
 let p=pm.plate;if(!p&&plates.length>=10){toast(t('full'));return false}
-const cw=x1-x0+1,ch=y1-y0+1,c=document.createElement('canvas');c.width=cw;c.height=ch;c.getContext('2d').drawImage(pm.mask,x0,y0,cw,ch,0,0,cw,ch);const url=c.toDataURL('image/png');
+const url=pm.mask.toDataURL('image/png');
 if(!p){p=mkPlate(Date.now().toString(36)+Math.floor(Math.random()*999),url);plates.push(p);pm.plate=p}
 else{p.url=url;Array.from(tc.keys()).forEach(k=>{if(k.indexOf(p.id)===0)tc.delete(k)});p.img.src=url}
 p.inv=$('cInv').checked;p.mode=pm.mode;savePlates();updPlates();return true}

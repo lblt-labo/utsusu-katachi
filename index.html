@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>うつすかたちうつす</title>
 <meta name="theme-color" content="#efe8da">
-<meta name="description" content="身の回りの形を写して、色を重ねて楽しむスタンプアプリ">
+<meta name="description" content="影のかたちを、うつして楽しむスタンプアプリ">
 <meta property="og:type" content="website">
 <meta property="og:title" content="うつすかたちうつす">
-<meta property="og:description" content="身の回りの形を写して、色の重なりを楽しむスタンプアプリ。">
+<meta property="og:description" content="影のかたちを、うつして楽しむスタンプアプリ。">
 <meta property="og:image" content="./ogp.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="うつすかたちうつす">
-<meta name="twitter:description" content="身の回りの形を写して、色の重なりを楽しむスタンプアプリ。">
+<meta name="twitter:description" content="影のかたちを、うつして楽しむスタンプアプリ。">
 <meta name="twitter:image" content="./ogp.png">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon-192.png">
@@ -103,11 +103,18 @@ input[type=range]{accent-color:var(--ac)}
 #toast{border-radius:6px}
 .sec::before,.sec.h2s::before{content:'';display:inline-block;width:3px;height:1em;background:var(--ac);margin-right:10px;vertical-align:-.15em}
 #pv{touch-action:none;cursor:crosshair}
+.sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:min(.78rem,3.3vw)}
+#plates{gap:8px}
+#plates .cell{display:flex;flex-direction:column;gap:4px;min-width:0}
+#plates .th{aspect-ratio:1;width:100%;padding:2px;position:relative}
+#plates .dl{aspect-ratio:auto;width:100%;min-height:44px;font-size:.72rem;padding:2px;background:transparent}
+#plates .slot{aspect-ratio:1;border:1px dashed var(--bd);display:flex;align-items:center;justify-content:center;opacity:.55;font-size:.8rem;border-radius:4px}
 </style>
 </head>
 <body>
 <header><div class="hr"><h1>うつすかたちうつす</h1><div class="hb"><button id="bTop" data-t="top" hidden></button><button id="bHelp" data-t="help"></button><button id="bSet" data-t="set"></button></div></div><p class="sub" data-t="sub"></p></header>
 <main id="topView">
+<p class="hint" data-t="shadowNote"></p>
 <div class="sec h2s" data-t="newL"></div><div class="row" id="papers"></div>
 <button id="bGo" class="pri" style="width:100%;font-size:1.1rem" data-t="mkgo"></button>
 <hr class="dv"><div class="sec h2s" data-t="works"></div><div id="works"></div><p id="noWorks" style="font-size:.85rem"></p>
@@ -124,7 +131,7 @@ input[type=range]{accent-color:var(--ac)}
 </main>
 
 <div class="ov" id="ovHelp"><div class="box"><h2 data-t="hT"></h2>
-<ol><li data-t="s1"></li><li data-t="s2"></li><li data-t="s3"></li></ol><p style="font-size:.85rem;line-height:1.6" data-t="tip"></p>
+<ol><li data-t="s1"></li><li data-t="s2"></li><li data-t="s3"></li></ol><p style="font-size:.85rem;line-height:1.6" data-t="tip"></p><p class="hint" data-t="shadowNote"></p>
 <div class="row"><button class="modeb" data-m="standard">標準</button><button class="modeb" data-m="hiragana">ひらがな・やさしい言葉</button></div>
 <button class="pri" id="hClose" data-t="start" style="width:100%"></button></div></div>
 
@@ -138,7 +145,7 @@ input[type=range]{accent-color:var(--ac)}
 
 <div class="ov" id="ovPlate"><div class="box"><h2 data-t="pmT"></h2>
 <div class="row"><button id="bPick" class="pri" data-t="pick"></button></div>
-<input type="file" id="fPick" accept="image/*" hidden><p class="hint" data-t="pHint"></p>
+<input type="file" id="fPick" accept="image/*" hidden><p class="hint" data-t="shadowNote"></p><p class="hint" data-t="pHint"></p>
 <canvas id="pv" width="256" height="256"></canvas>
 <div id="stCrop" hidden><p class="hint" data-t="cropHint"></p><button id="pmCrop" class="pri" data-t="cropGo"></button></div>
 <div id="stProc" hidden>
@@ -170,20 +177,20 @@ document.addEventListener('DOMContentLoaded',function(){try{init()}catch(e){cons
 function init(){
 const $=id=>document.getElementById(id),on=(id,ev,fn)=>{const e=$(id);if(e)e.addEventListener(ev,fn)};
 const mem={},st={get(k){try{const v=localStorage.getItem(k);if(v!==null)return v}catch(e){}return k in mem?mem[k]:null},set(k,v){mem[k]=v;try{localStorage.setItem(k,v)}catch(e){}},del(k){delete mem[k];try{localStorage.removeItem(k)}catch(e){}}};
-const D={sub:['形と色を、うつして楽しむアプリ','かたちと いろを、うつして たのしむ アプリ'],help:['？使い方','？つかいかた'],set:['⚙設定','⚙せってい'],hT:['はじめに','はじめに'],
+const D={sub:['影のかたちを、うつして楽しむアプリ','かげのかたちを、うつしてたのしむあぷり'],help:['？使い方','？つかいかた'],set:['⚙設定','⚙せってい'],hT:['はじめに','はじめに'],
 s1:['外や室内のきれいな影の写真を撮る','そとや しつないの きれいな かげの しゃしんを とる'],s2:['切り取って版（はん）にする','きりとって はんに する'],s3:['画用紙に色を重ねてスタンプにする','がようしに いろを かさねて スタンプに する'],
 start:['はじめる','はじめる'],modeL:['表記','ひょうき'],papL:['画用紙の色','がようしの いろ'],inkL:['② インクをえらぶ','② インクを えらぶ'],plL:['① 版をつくる・えらぶ','① はんを つくる・えらぶ'],
 i_r:['赤','あか'],i_b:['青','あお'],i_y:['黄','き'],i_g:['緑','みどり'],i_w:['白','しろ'],
-add:['＋版をつくる','＋はんを つくる'],del:['選んだ版を消す','えらんだ はんを けす'],stamp:['ここに押す！','ここに おす！'],flip:['裏にする（あと1回）','うらに する（あと1かい）'],flipd:['裏にした','うらに した'],dis:['はじめから','はじめから'],fin:['完成','かんせい'],
+add:['＋版をつくる（影の写真から）','＋はんを つくる（かげの しゃしんから）'],del:['選んだ版を消す','えらんだ はんを けす'],stamp:['ここに押す！','ここに おす！'],flip:['裏にする（あと1回）','うらに する（あと1かい）'],flipd:['裏にした','うらに した'],dis:['はじめから','はじめから'],fin:['完成','かんせい'],
 empty:['版がありません。「＋版をつくる」で写真から形を見つけよう','はんが ありません。「＋」で しゃしんから かたちを みつけよう'],pmT:['版をつくる','はんを つくる'],shoot:['カメラで撮る','カメラで とる'],pick:['写真をえらぶ（アルバム・カメラ）','しゃしんを えらぶ（アルバム・カメラ）'],
-thr:['ぬきぐあい（影・背景の削り具合）','ぬきぐあい（かげ・うしろの けずりぐあい）'],smo:['なめらかさ・ノイズ整え','なめらかさ・ごみとり'],inv:['くろ・しろ はんてん','くろ・しろ はんてん'],save:['この版を保存','この はんを ほぞん'],cancel:['やめる','やめる'],
+thr:['ぬきぐあい（影・背景の削り具合）','ぬきぐあい（かげ・うしろの けずりぐあい）'],smo:['なめらかさ・ノイズ整え','なめらかさ・ごみとり'],inv:['くろ・しろ はんてん','くろ・しろ はんてん'],save:['この版を保存','この はんを ほぞん'],cancel:['閉じる','とじる'],
 full:['版は10個までです。不要な版を消してください','はんは 10こまでです。いらない はんを けして ください'],noimg:['先に写真を選んでください','さきに しゃしんを えらんでね'],blank:['形が見つかりません。抜け具合を調整してください','かたちが みつかりません。ぬけぐあいを うごかしてね'],
 cfFlip:['裏返すと表には戻れませんが、裏にしますか？','うらがえすと おもてには もどれません。うらに しますか？'],cfDis:['はじめからやり直します。今の作品は消えます。よろしいですか？','はじめから やりなおします。いまの さくひんは きえます。いいですか？'],yes:['はい','はい'],no:['いいえ','いいえ'],
 pass:['パスコード（4桁）','パスコード（4けた）'],pSet:['設定・変更','せってい・へんこう'],pClr:['解除','かいじょ'],on:['オン','オン'],off:['オフ','オフ'],pbad:['4桁の数字を入れてください','4けたの すうじを いれてね'],pok:['設定しました','せっていしました'],pcl:['解除しました','かいじょしました'],
 lockT:['パスコードを入力','パスコードを いれて ください'],wrong:['違います','ちがいます'],fT:['完成','できあがり'],ttl:['タイトル','タイトル'],exp:['書き出し形式','かきだし'],only:['作品画像のみ（正方形）','さくひんの がぞうだけ（しかく）'],withT:['タイトル入り','タイトルいり'],
 rot:['作品を回転','さくひんを まわす'],dl:['PNGで保存','PNGで ほぞん'],back:['もどる','もどる'],close:['閉じる','とじる'],instBtn:['追加','ついか'],
 inst:['ホーム画面に追加してアプリとして使う','ホームがめんに ついかして アプリとして つかう'],instHint:['共有メニューから「ホーム画面に追加」を選んでください','きょうゆうメニューから「ホームがめんに ついか」を えらんでね'],
-done:['ぺったん！','ぺったん！'],noPlate:['先に版を選んでください','さきに はんを えらんでね'],side0:['おもて','おもて'],side1:['うら','うら'],untitled:['無題','むだい'],imgErr:['読み込めませんでした。大きな写真は、前もって撮っておいた写真から選ぶとうまくいきやすいです','よみこめませんでした。おおきい しゃしんは まえもって とっておいた しゃしんから えらぶと うまくいきやすいよ'],pHint:['大きな写真で止まるときは、先に撮っておいた写真を「アルバム」から選ぶと安定します。','おおきい しゃしんは まえもって とっておいた しゃしんから えらぶと うまくいきやすいよ。'],loading:['読み込み中…','よみこみちゅう…'],themeL:['画面の明るさ','がめんの あかるさ'],actL:['③ 仕上げ','③ しあげ'],reset:['最初の設定にもどす','さいしょの せっていに もどす'],boxHint:['プレビューをなぞると、使いたい部分を四角で切り取れます（ちょんと触れると解除）','プレビューを なぞると、つかいたい ところを しかくで きりとれるよ（ちょんと さわると かいじょ）'],sdHint:['切り取った範囲の中で、周りより暗い所を影として拾います。黒い部分がスタンプになります。','きりとった なかで、まわりより くらい ところを かげと して ひろうよ。くろい ところが スタンプに なるよ。'],cropHint:['写真の上で、四隅の丸いハンドルをドラッグして範囲を決めます。枠の中をドラッグすると動かせます。使いたい影の部分だけを囲んでください。','しゃしんの うえで、よすみの まるを ドラッグして はんいを きめてね。わくの なかを ドラッグすると うごくよ。つかいたい かげの ところだけ かこんでね。'],cropGo:['この範囲で切り取る','この はんいで きりとる'],mSil:['シルエット（影の形）','シルエット（かげの かたち）'],mEdge:['輪郭線（フチだけ）','りんかくせん（ふちだけ）'],thr2:['しきい値（影の濃さ）','しきい値（かげの こさ）'],thick:['線の太さ','せんの ふとさ'],recrop:['切り取りをやり直す','きりとりを やりなおす'],brt:['明るさ','あかるさ'],con:['コントラスト（くっきり）','コントラスト（くっきり）'],thrHint:['影が残るときは「抜け具合」を少しずつ動かします（形が崩れないよう、動かせる範囲は自動で絞っています）','かげが のこるときは「ぬけぐあい」を すこしずつ うごかしてね（かたちが くずれないよう、うごかせる はんいは しぼってあるよ）'],top:['← トップへ','← トップへ'],works:['つくったもの','つくったもの'],newL:['新しく作る：画用紙の色をえらぶ','あたらしく つくる：がようしの いろを えらぶ'],mkgo:['この色で作る','この いろで つくる'],keep:['残す','のこす'],kept:['つくったものに残しました','つくったものに のこしました'],saveFail:['保存できませんでした（容量不足の可能性）','ほぞん できませんでした（いっぱいかも）'],noWorks:['まだ作品がありません','まだ さくひんが ありません'],wSave:['再保存','もういちど ほぞん'],wDel:['削除','けす'],cfTop:['トップに戻ります。残していない作品は消えます。よろしいですか？','トップに もどります。のこして いない さくひんは きえます。いいですか？'],cfDelW:['この作品を削除します。よろしいですか？','この さくひんを けします。いいですか？'],noi:['ノイズ消し','ごみけし'],edg:['ふちの太さ','ふちの ふとさ'],cen:['中央の形だけ残す','まんなかの かたちだけ'],hol:['穴をうめる','あなを うめる'],tip:['※晴れた日の影や、壁・紙・地面に落ちた影がおすすめ。まず使いたい範囲を切り取り、「シルエット」で影の形を、塗りつぶしで塊になるときは「輪郭線」を試してください。「くろ・しろ はんてん」で白黒を入れ替えられます。','※はれた ひの かげや、かべ・かみ・じめんに おちた かげが おすすめ。まず つかいたい はんいを きりとって、「シルエット」で かげの かたちを、かたまりに なるときは「りんかくせん」を ためしてね。「くろ・しろ はんてん」で しろくろを いれかえられるよ。']};
+done:['ぺったん！','ぺったん！'],noPlate:['先に版を選んでください','さきに はんを えらんでね'],side0:['おもて','おもて'],side1:['うら','うら'],untitled:['無題','むだい'],shadowNote:['この版の対象は物ではなく、光がつくる「影」です。ものそのものより、ゆかや壁に落ちたかげの方がきれいな形になります。','この はんの もとは ものでは なく、ひかりが つくる「かげ」だよ。ものそのものより、ゆかや かべに おちた かげの ほうが きれいな かたちに なるよ。'],delS:['消す','けす'],cfDelP:['この版を消します。よろしいですか？','この はんを けします。いいですか？'],tmpSave:['この端末に保存できないため、一時保存中です（アプリを閉じると消えます）','ほぞん できないので、いまだけ ほぞんして います（アプリを とじると きえるよ）'],imgErr:['読み込めませんでした。大きな写真は、前もって撮っておいた写真から選ぶとうまくいきやすいです','よみこめませんでした。おおきい しゃしんは まえもって とっておいた しゃしんから えらぶと うまくいきやすいよ'],pHint:['大きな写真で止まるときは、先に撮っておいた写真を「アルバム」から選ぶと安定します。','おおきい しゃしんは まえもって とっておいた しゃしんから えらぶと うまくいきやすいよ。'],loading:['読み込み中…','よみこみちゅう…'],themeL:['画面の明るさ','がめんの あかるさ'],actL:['③ 仕上げ','③ しあげ'],reset:['最初の設定にもどす','さいしょの せっていに もどす'],boxHint:['プレビューをなぞると、使いたい部分を四角で切り取れます（ちょんと触れると解除）','プレビューを なぞると、つかいたい ところを しかくで きりとれるよ（ちょんと さわると かいじょ）'],sdHint:['切り取った範囲の中で、周りより暗い所を影として拾います。黒い部分がスタンプになります。','きりとった なかで、まわりより くらい ところを かげと して ひろうよ。くろい ところが スタンプに なるよ。'],cropHint:['写真の上で、四隅の丸いハンドルをドラッグして範囲を決めます。枠の中をドラッグすると動かせます。使いたい影の部分だけを囲んでください。','しゃしんの うえで、よすみの まるを ドラッグして はんいを きめてね。わくの なかを ドラッグすると うごくよ。つかいたい かげの ところだけ かこんでね。'],cropGo:['この範囲で切り取る','この はんいで きりとる'],mSil:['シルエット（影の形）','シルエット（かげの かたち）'],mEdge:['輪郭線（フチだけ）','りんかくせん（ふちだけ）'],thr2:['しきい値（影の濃さ）','しきい値（かげの こさ）'],thick:['線の太さ','せんの ふとさ'],recrop:['切り取りをやり直す','きりとりを やりなおす'],brt:['明るさ','あかるさ'],con:['コントラスト（くっきり）','コントラスト（くっきり）'],thrHint:['影が残るときは「抜け具合」を少しずつ動かします（形が崩れないよう、動かせる範囲は自動で絞っています）','かげが のこるときは「ぬけぐあい」を すこしずつ うごかしてね（かたちが くずれないよう、うごかせる はんいは しぼってあるよ）'],top:['← トップへ','← トップへ'],works:['つくったもの','つくったもの'],newL:['新しく作る：画用紙の色をえらぶ','あたらしく つくる：がようしの いろを えらぶ'],mkgo:['この色で作る','この いろで つくる'],keep:['残す','のこす'],kept:['つくったものに残しました','つくったものに のこしました'],saveFail:['保存できませんでした（容量不足の可能性）','ほぞん できませんでした（いっぱいかも）'],noWorks:['まだ作品がありません','まだ さくひんが ありません'],wSave:['再保存','もういちど ほぞん'],wDel:['削除','けす'],cfTop:['トップに戻ります。残していない作品は消えます。よろしいですか？','トップに もどります。のこして いない さくひんは きえます。いいですか？'],cfDelW:['この作品を削除します。よろしいですか？','この さくひんを けします。いいですか？'],noi:['ノイズ消し','ごみけし'],edg:['ふちの太さ','ふちの ふとさ'],cen:['中央の形だけ残す','まんなかの かたちだけ'],hol:['穴をうめる','あなを うめる'],tip:['※晴れた日の影や、壁・紙・地面に落ちた影がおすすめ。まず使いたい範囲を切り取り、「シルエット」で影の形を、塗りつぶしで塊になるときは「輪郭線」を試してください。「くろ・しろ はんてん」で白黒を入れ替えられます。','※はれた ひの かげや、かべ・かみ・じめんに おちた かげが おすすめ。まず つかいたい はんいを きりとって、「シルエット」で かげの かたちを、かたまりに なるときは「りんかくせん」を ためしてね。「くろ・しろ はんてん」で しろくろを いれかえられるよ。']};
 let mode=st.get('utsu_mode')==='hiragana'?'hiragana':'standard';
 const t=k=>D[k]?D[k][mode==='hiragana'?1:0]:k;
 const N=720,FONT='"Hiragino Sans","Yu Gothic",sans-serif';
@@ -228,7 +235,13 @@ else temp.a=Math.atan2(p.y-temp.y,p.x-temp.x)+Math.PI/2;render()});
 function applyT(){document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t(e.dataset.t)});document.querySelectorAll('.modeb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode?'true':'false'));$('instMsg').textContent=t('inst')}
 function updInks(){const h=$('inks');h.innerHTML='';INKS.forEach(k=>{const b=document.createElement('button');b.className='ink';b.setAttribute('aria-pressed',k===ink?'true':'false');b.innerHTML='<i style="background:'+INKC[k]+'"></i>'+(k===ink?'✓ ':'')+t('i_'+k);b.onclick=()=>{ink=k;if(temp)temp.ink=k;updInks();render()};h.appendChild(b)})}
 function updPapers(){const h=$('papers');h.innerHTML='';PAPERS.forEach((c,i)=>{const b=document.createElement('button');b.className='chip';b.style.background=c;b.style.color=i===6?'#fff':'#222';b.textContent=i===paperIdx?'✓':'';b.setAttribute('aria-label',t('papL')+(i+1));b.setAttribute('aria-pressed',i===paperIdx?'true':'false');b.onclick=()=>{paperIdx=i;sides[0].cache=sides[1].cache=null;updPapers();render()};h.appendChild(b)})}
-function updPlates(){const h=$('plates');h.innerHTML='';plates.forEach(p=>{const b=document.createElement('button');const sel=temp&&temp.plate===p;b.setAttribute('aria-pressed',sel?'true':'false');b.innerHTML='<img src="'+p.url+'" alt="">'+(sel?'<b style="position:absolute;right:2px;top:0">✓</b>':'');b.onclick=()=>selPlate(p);h.appendChild(b)});$('cnt').textContent=plates.length+'/10';$('emptyMsg').textContent=plates.length?'':t('empty')}
+function delPlate(p){plates=plates.filter(x=>x!==p);if(temp&&temp.plate===p)temp=null;savePlates();updPlates();updBtns();render()}
+function updPlates(){const h=$('plates');h.innerHTML='';for(let i=0;i<10;i++){const p=plates[i],c=document.createElement('div');c.className='cell';
+if(p){const sel=temp&&temp.plate===p,b=document.createElement('button');b.className='th';b.setAttribute('aria-pressed',sel?'true':'false');b.setAttribute('aria-label',t('plL')+(i+1));b.innerHTML='<img alt="">';b.firstChild.src=p.url;
+if(sel){const m=document.createElement('b');m.textContent='✓';m.style.cssText='position:absolute;right:3px;top:0';b.appendChild(m)}
+b.onclick=()=>selPlate(p);const d=document.createElement('button');d.className='dl';d.textContent=t('delS');d.onclick=()=>ask(t('cfDelP'),()=>delPlate(p));c.appendChild(b);c.appendChild(d)}
+else{const e=document.createElement('div');e.className='slot';e.textContent=String(i+1);c.appendChild(e)}h.appendChild(c)}
+$('cnt').textContent=plates.length+'/10';$('emptyMsg').textContent=plates.length?'':t('empty')}
 function updBtns(){const f=$('bFlip');f.disabled=flipped;f.textContent=flipped?t('flipd'):t('flip');$('side').textContent='■ '+t('side'+cur);$('bDel').disabled=!temp;$('bStamp').hidden=!temp}
 function refresh(){applyT();updInks();updPapers();updPlates();updBtns();updWorks();passSt();render()}
 function setMode(m){mode=m;st.set('utsu_mode',m);refresh()}
@@ -238,9 +251,9 @@ function selPlate(p){if(temp&&temp.plate===p){temp=null}else if(temp)temp.plate=
 on('bStamp','click',()=>{if(!temp){toast(t('noPlate'));return}const s=Object.assign({},temp),sd=sides[cur];sd.stamps.push(s);if(!sd.cache)buildCache(sd);else drawStamp(sd.cache.getContext('2d'),s);render();const f=$('fl');f.classList.remove('pulse');void f.offsetWidth;f.classList.add('pulse');toast(t('done'));try{navigator.vibrate&&navigator.vibrate(20)}catch(_){}});
 on('bFlip','click',()=>{if(flipped)return;ask(t('cfFlip'),()=>{flipped=true;const f=$('fl');f.style.transition='transform .35s ease-in';f.style.transform='rotateY(90deg)';setTimeout(()=>{cur=1;render();updBtns();f.style.transition='transform .35s ease-out';f.style.transform='rotateY(0deg)'},360)});updBtns()});
 on('bDis','click',()=>ask(t('cfDis'),()=>{sides[0]={stamps:[],cache:null};sides[1]={stamps:[],cache:null};cur=0;flipped=false;temp=null;$('fl').style.transform='none';updPlates();updBtns();render()}));
-on('bDel','click',()=>{if(!temp)return;const p=temp.plate;plates=plates.filter(x=>x!==p);temp=null;savePlates();updPlates();updBtns();render()});
+on('bDel','click',()=>{if(!temp)return;const p=temp.plate;ask(t('cfDelP'),()=>delPlate(p))});
 // ---- 版ストック ----
-function savePlates(){try{st.set('utsu_plates',JSON.stringify(plates.map(p=>({id:p.id,url:p.url,inv:!!p.inv,mode:p.mode||'sil'}))))}catch(e){}}
+function savePlates(){const v=JSON.stringify(plates.map(p=>({id:p.id,url:p.url,inv:!!p.inv,mode:p.mode||'sil'})));mem.utsu_plates=v;try{localStorage.setItem('utsu_plates',v);return true}catch(e){toast(t('tmpSave'));return false}}
 function mkPlate(id,url){const p={id:id,url:url,w:0,h:0,img:new Image()};p.img.onload=()=>{p.w=p.img.naturalWidth;p.h=p.img.naturalHeight;sides.forEach(s=>s.cache=null);render()};p.img.src=url;return p}
 try{const a=JSON.parse(st.get('utsu_plates')||'[]');if(Array.isArray(a))a.slice(0,10).forEach(o=>{if(o&&o.url){const q=mkPlate(o.id,o.url);q.inv=!!o.inv;q.mode=o.mode||'sil';plates.push(q)}})}catch(e){}
 // ---- 輪郭抽出 ----
@@ -289,7 +302,7 @@ else{const tg=v/100,g=B.g;for(let i=0;i<n;i++)a[i]=clamp01((g[i]-tg)*10);const k
 if($('cInv').checked)for(let i=0;i<n;i++)a[i]=1-a[i];
 const dat=mim.data;for(let i=0;i<n;i++)dat[i*4+3]=a[i]*255;
 mc.getContext('2d').putImageData(mim,0,0);
-const pv=$('pv');if(pv.width!==w)pv.width=w;if(pv.height!==h)pv.height=h;const p=pv.getContext('2d');p.fillStyle='#e9e4d8';p.fillRect(0,0,w,h);p.drawImage(mc,0,0)}catch(e){toast(t('imgErr'))}}
+const pv=$('pv');if(pv.width!==w)pv.width=w;if(pv.height!==h)pv.height=h;const p=pv.getContext('2d');p.fillStyle='#e9e4d8';p.fillRect(0,0,w,h);p.drawImage(mc,0,0);schedCommit()}catch(e){toast(t('imgErr'))}}
 let cd=null;
 function cpt(e){const r=$('pv').getBoundingClientRect(),k=pm.sw/(r.width||pm.sw);return{x:Math.max(0,Math.min(pm.sw,(e.clientX-r.left)*k)),y:Math.max(0,Math.min(pm.sh,(e.clientY-r.top)*k)),k:k}}
 on('pv','pointerdown',e=>{if(!pm||pm.stage!=='crop')return;e.preventDefault();try{$('pv').setPointerCapture(e.pointerId)}catch(_){}const q=cpt(e),b=pm.box,hr=26*q.k,cs=[[b.x0,b.y0],[b.x1,b.y0],[b.x1,b.y1],[b.x0,b.y1]];let hit=-1;cs.forEach((c,i)=>{if(Math.hypot(q.x-c[0],q.y-c[1])<hr)hit=i});
@@ -306,15 +319,23 @@ on('fPick','change',e=>{loadFile(e.target.files[0]);e.target.value=''});
 on('pmCrop','click',()=>{try{if(!pm||pm.stage!=='crop')return;const b=pm.box,x0=Math.max(0,Math.round(b.x0)),y0=Math.max(0,Math.round(b.y0)),cw=Math.max(8,Math.min(srcC.width-x0,Math.round(b.x1)-x0)),ch=Math.max(8,Math.min(srcC.height-y0,Math.round(b.y1)-y0)),s1=Math.min(1,MX/Math.max(cw,ch)),w=Math.max(8,Math.round(cw*s1)),h=Math.max(8,Math.round(ch*s1));
 smC.width=w;smC.height=h;const x=smC.getContext('2d');x.drawImage(srcC,x0,y0,cw,ch,0,0,w,h);const d=x.getImageData(0,0,w,h).data,n=w*h;smC.width=1;smC.height=1;
 for(let i=0;i<n;i++)B.d[i]=(d[i*4]*.299+d[i*4+1]*.587+d[i*4+2]*.114)/255;
-prepare(w,h);pm.w=w;pm.h=h;mc.width=w;mc.height=h;mim=mc.getContext('2d').createImageData(w,h);$('cInv').checked=false;$('rK').value=1;setMode('sil');setStage('proc');updMask()}catch(e){toast(t('imgErr'))}});
+prepare(w,h);pm.w=w;pm.h=h;mc.width=w;mc.height=h;mim=mc.getContext('2d').createImageData(w,h);$('cInv').checked=false;$('rK').value=1;setMode('sil');setStage('proc');updMask();if(plates.length>=10&&!pm.plate)toast(t('full'));else commitPlate()}catch(e){toast(t('imgErr'))}});
 on('mSil','click',()=>{if(pm&&pm.stage==='proc'){setMode('sil');updMask()}});
 on('mEdge','click',()=>{if(pm&&pm.stage==='proc'){setMode('edge');updMask()}});
 on('pmReset','click',()=>{try{if(!pm||pm.stage!=='proc')return;$('cInv').checked=false;$('rK').value=1;setMode('sil');updMask()}catch(e){toast(t('imgErr'))}});
 on('pmRecrop','click',()=>{if(!pm||!srcC||srcC.width<8)return;pm.stage='crop';setStage('crop');drawCrop()});
-on('pmCancel','click',()=>{pm=null;mim=null;srcC.width=1;srcC.height=1;hide('ovPlate')});
-on('pmSave','click',()=>{try{if(!pm||pm.stage!=='proc'||!pm.mask){toast(t('noimg'));return}if(plates.length>=10){toast(t('full'));return}const w=pm.w,h=pm.h,a=pm.alpha;let x0=w,y0=h,x1=-1,y1=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(a[y*w+x]>.05){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
-if(x1<0){toast(t('blank'));return}const cw=x1-x0+1,ch=y1-y0+1,c=document.createElement('canvas');c.width=cw;c.height=ch;c.getContext('2d').drawImage(pm.mask,x0,y0,cw,ch,0,0,cw,ch);
-const p=mkPlate(Date.now().toString(36)+Math.floor(Math.random()*999),c.toDataURL('image/png'));p.inv=$('cInv').checked;p.mode=pm.mode;plates.push(p);savePlates();pm=null;mim=null;srcC.width=1;srcC.height=1;hide('ovPlate');selPlate(p)}catch(e){toast(t('noimg'))}});
+on('pmCancel','click',()=>{try{commitPlate()}catch(_){}pm=null;mim=null;srcC.width=1;srcC.height=1;hide('ovPlate')});
+let commitT=0;
+function schedCommit(){clearTimeout(commitT);commitT=setTimeout(()=>{try{commitPlate()}catch(e){}},600)}
+function commitPlate(){clearTimeout(commitT);if(!pm||pm.stage!=='proc'||!pm.mask||!mim)return false;const w=pm.w,h=pm.h,a=B.a;let x0=w,y0=h,x1=-1,y1=-1;
+for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(a[y*w+x]>.05){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+if(x1<0){toast(t('blank'));return false}
+let p=pm.plate;if(!p&&plates.length>=10){toast(t('full'));return false}
+const cw=x1-x0+1,ch=y1-y0+1,c=document.createElement('canvas');c.width=cw;c.height=ch;c.getContext('2d').drawImage(pm.mask,x0,y0,cw,ch,0,0,cw,ch);const url=c.toDataURL('image/png');
+if(!p){p=mkPlate(Date.now().toString(36)+Math.floor(Math.random()*999),url);plates.push(p);pm.plate=p}
+else{p.url=url;Array.from(tc.keys()).forEach(k=>{if(k.indexOf(p.id)===0)tc.delete(k)});p.img.src=url}
+p.inv=$('cInv').checked;p.mode=pm.mode;savePlates();updPlates();return true}
+on('pmSave','click',()=>{try{if(!pm||pm.stage!=='proc'){toast(t('noimg'));return}const ok=commitPlate(),p=pm.plate;if(!ok&&!p)return;pm=null;mim=null;srcC.width=1;srcC.height=1;hide('ovPlate');if(p&&!(temp&&temp.plate===p))selPlate(p)}catch(e){toast(t('imgErr'))}});
 // ---- 完成 ----
 let fin={rot:0,title:false};
 function drawFin(){const c=$('fc'),tt=$('tIn').value.trim(),H=fin.title?N+120:N;c.width=N;c.height=H;const x=c.getContext('2d'),sd=sides[cur];if(!sd.cache)buildCache(sd);
